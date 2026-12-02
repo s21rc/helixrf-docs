@@ -22,7 +22,7 @@ them to change the radio.
 | USB icon | Green: the radio is answering. Red: no radio or no CI-V reply. | — |
 | WiFi icon | Signal strength of the WiFi link. | — |
 | Network icon | Only shown when the network radio server is on. Grey: waiting. Blue: a client is connected. Red: the network is keying the radio. | — |
-| Clock | UTC, set from the internet. Shows `--:--` until the clock is known. | — |
+| Clock | UTC with seconds (`UTC 15:16:05`), set from the internet. Shows `UTC --:--:--` until the clock is known. | — |
 
 ### Meters and frequency
 
@@ -56,8 +56,10 @@ left is the radio's scope mode. The white line marks the operating frequency.
 
 **Tap the spectrum or the waterfall to tune there** (in 100 Hz steps).
 
-The **DECODE** button opens the [decode screen](#decode-screen) and **SETTINGS**
-opens [Settings](#settings).
+The buttons under the waterfall open the other screens: **MAP** the
+[grayline map](#grayline-map), **CLUSTER** the [DX cluster](#dx-cluster),
+**DECODE** the [decode screen](#decode-screen) and **SETTINGS**
+[Settings](#settings).
 
 ## Meter faces
 
@@ -197,6 +199,96 @@ The status line shows the speed (45.45 Bd), the mark and space tones, the
 signal-to-noise ratio, **REVERSE** when the radio is in RTTY-R, and the audio
 level. Tune the signal onto the mark and space tones shown.
 
+## DX cluster
+
+Tap **CLUSTER** on the main screen. The HUD connects to a DX cluster over the
+internet and lists the spots, newest on top. **Tap a spot to tune the radio to
+its frequency and mode** and go back to the main screen.
+
+<figure markdown>
+  ![DX cluster screen with connection buttons, call, mode and band filters, and a list of spots](../assets/images/dx-cluster.webp){ loading=lazy }
+  <figcaption>DX cluster screen.</figcaption>
+</figure>
+
+The cluster needs WiFi with internet and your call sign in
+**Settings → Station**. It logs in with that call sign.
+
+### Connection
+
+| Button | Does |
+|---|---|
+| **CONNECT** / **DISCONNECT** | Switch the cluster connection on or off. |
+| **Keep running** / **Only here** | **Keep running**: stay connected all the time. **Only here**: connect only while the cluster or map screen is open (and for 2 minutes after). |
+| **Server** | Set your own cluster server as `host:port`, for example `DXC.VE7CC.NET:23`. |
+| **Clear** | Empty the spot list. |
+| **HUD** | Back to the main screen. |
+
+The text next to the title shows the state: the server and your call sign when
+connected, or what is happening (connecting, waiting for WiFi, retrying).
+
+**Which server is used:** the HUD always tries your own server first. If the
+**Server** field is empty, or your server cannot be reached, it picks another
+one at random from a built-in list of well-known public clusters, and keeps
+trying until one works. If a server stops sending spots for 5 minutes, the HUD
+reconnects. After a connection drops it starts again with your own server.
+
+### Filters
+
+| Filter | Use |
+|---|---|
+| **Call** | Show only some call signs. Tap to type, **CLR** to remove. `S21*` = starting with S21, `*ABC` = ending with ABC, `S2?A` = one any letter, `!W1*` = hide W1…, a comma separates several patterns. |
+| Mode buttons | **CW**, **SSB**, **FT8**, **FT4**, **RTTY**, **DIGI**. Tap to select one or more; **ALL** shows every mode. |
+| Band buttons | **160** to **70cm**. Tap to select one or more; **ALL** shows every band. |
+
+The filters are saved and also apply to the spots on the
+[grayline map](#grayline-map).
+
+### Spot list
+
+| Column | Shows |
+|---|---|
+| **UTC** | Time of the spot. |
+| **kHz** | Frequency, coloured by band (the same colours as the map legend). Grey: outside the bands the HUD knows, for example a microwave spot. |
+| **DX** | The station spotted. |
+| **Entity** | Its DXCC country. |
+| **Mode** | The mode, from the spot comment or the band plan. Coloured: **amber** CW, **green** SSB, **cyan** FT4. |
+| **Comment** | The spotter's comment. |
+| **Spotter** | Who sent the spot. |
+
+**Spots of your own call sign** are highlighted with an amber row and a bar at
+the left. A station spotted again on the same band and mode replaces its older
+line.
+
+## Grayline map
+
+Tap **MAP** on the main screen.
+
+<figure markdown>
+  ![World map with day and night shading, DXCC prefixes, the sun position and coloured spot lines](../assets/images/grayline-map.webp){ loading=lazy }
+  <figcaption>Grayline map with DX cluster spots.</figcaption>
+</figure>
+
+The map shows the countries with their DXCC prefixes, and the part of the world
+in daylight, twilight and night for the current time. The grayline, the
+twilight band between day and night, is where long-distance propagation is
+often best. The yellow dot marks where the sun is overhead; the text next to the
+title gives its position. The map updates every minute, and the clock at the top
+shows UTC.
+
+**Spots:** with **SPOTS ON**, the map draws a line from each spotter to the
+station spotted, in the band colour, with a dot at the station's end. Only
+spots from the last 15 minutes are shown, so the lines show current propagation.
+Lines are drawn between countries, not exact locations. The same filters as on
+the [DX cluster](#dx-cluster) screen apply. The legend under the map shows the
+band colours and how many spots are drawn. Tap **SPOTS ON** to switch the lines
+and the legend off (the button then shows **SPOTS OFF**); tap again to show them.
+
+Spots need the DX cluster connected. If it is not, the line under the legend
+shows the cluster state instead.
+
+The clock must be set from the internet for the shading to be right. Until it
+is, the text next to the title says **clock not synced yet**.
+
 ## Settings
 
 Tap **SETTINGS** on the main screen. The tabs are on the left. **Info** opens the
@@ -206,7 +298,7 @@ are saved in the HUD and kept after power-off.
 | Tab | Use it to |
 |---|---|
 | **WiFi** | Connect to your WiFi. See [Getting started](../getting-started.md#3-connect-to-wifi). |
-| **Station** | Set your own call sign. |
+| **Station** | Set your own call sign, the web interface PIN and install statistics. |
 | **Radio** | Choose the radio and set up the network radio server. See [Setup](../setup/index.md). |
 | **Display** | Backlight, scope colours, meter face, touch calibration. |
 | **Licence** | Activate a licence or start the trial. See [Getting started](../getting-started.md#4-activate-your-licence). |
@@ -215,12 +307,27 @@ are saved in the HUD and kept after power-off.
 ### Station
 
 <figure markdown>
-  ![Settings Station tab with the own call sign field](../assets/images/settings-station.webp){ loading=lazy }
+  ![Settings Station tab with the own call sign field, the web interface PIN keypad and the install statistics switch](../assets/images/settings-station.webp){ loading=lazy }
   <figcaption>Settings → Station.</figcaption>
 </figure>
 
-Type your call sign in **Own callsign** and tap **Save**. Allowed characters are
-A–Z, 0–9 and `/`. FT8 and FT4 messages with your call sign are highlighted.
+**Own callsign:** type your call sign and tap **Save**. Allowed characters are
+A–Z, 0–9 and `/`. FT8 and FT4 messages with your call sign are highlighted, and
+so are [DX cluster](#dx-cluster) spots of your call sign. The DX cluster also
+logs in with this call sign.
+
+**Web interface PIN:** protects the [web interface](#web-interface) from other
+people on your network. Type 4 digits on the keypad and tap **Save**; the
+display then shows **set**. To turn the protection off, tap **C**, then
+**Save**. Without a PIN the web interface is open to everyone on your network.
+The PIN guards the live view, tuning, mode and band changes, settings and
+firmware updates. The network radio server (wfview) has its own user name and
+password.
+
+**Install statistics:** when on, the HUD sends its Device ID, model, firmware
+version and licence state to helixrf.com once after each start, so HelixRF
+knows how many HUDs are in use. Nothing else is sent. Switch it off to stop
+this; it is on from the factory.
 
 ### Display
 
@@ -289,6 +396,11 @@ addresses, and the third-party software notices. Tap **Settings** to go back.
 Open **http://helixrf-hud.local/** (or the HUD's IP address) in a browser on the
 same network. The menu at the top has **Live**, **Home**, **Settings**,
 **Licence**, **Info** and **Firmware**.
+
+If a [web interface PIN](#station) is set, a login page with a number pad comes
+first. Type the PIN with the pad, the keyboard, a mouse or a TV remote; it logs
+in after the fourth digit. The browser stays logged in for 7 days of use. After
+5 wrong PINs, the login is locked for 30 seconds.
 
 ### Live
 

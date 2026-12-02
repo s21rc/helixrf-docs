@@ -6,27 +6,25 @@ your radio.
 
 ## 1. Download
 
-Download the firmware from the link in the product description, or from
-**My account → Downloads** on [helixrf.com](https://helixrf.com/my-account/downloads/).
+The app is one firmware file (`.bin`). Download it from
+[GitHub → Helixrf/radio_hud → Releases](https://github.com/Helixrf/radio_hud/releases/latest):
+open the latest release and, under **Assets**, click
+`helixrf-hud-v<version>-JC8012P4A1C.bin` (for example
+`helixrf-hud-v0.8.3-JC8012P4A1C.bin`).
 
-The app is a binary firmware file (`.bin`) that you install on the display.
+[Download the latest firmware](https://github.com/Helixrf/radio_hud/releases/latest){ .md-button .md-button--primary }
 
-| File | Use it for |
-|---|---|
-| `helixrf_hud_full.bin` | First install over USB, at address **0x0**. It holds the boot loader, the partition table and the app. |
-| `helixrf_hud.bin` | Updates over WiFi from the web interface. App only. |
-
-!!! warning "Use the right file"
-    Never write `helixrf_hud.bin` at address 0x0. It is the app only, and the
-    display will not start. Use `helixrf_hud_full.bin` for the first install.
+The same file is used for the first install over USB and for every later
+update over WiFi. `JC8012P4A1C` is the display it is made for. To check the
+download, see [Firmware → Files](firmware/index.md#files).
 
 ## 2. Install
 
 The display must have an ESP32-P4 chip of silicon revision 3 (v3.1 or later).
 Check your display's documentation if you are not sure.
 
-Use the flashing tools at [helixrf.com](https://helixrf.com), or any flashing
-tool from Espressif that supports ESP32-P4 silicon revision 3.
+Use the [HelixRF web flasher](https://helixrf.com/tools/esp-flasher/), or any
+flashing tool from Espressif that supports ESP32-P4 silicon revision 3.
 
 1. Connect the display to your PC with a USB cable. Any USB port on the display
    works for this first install.
@@ -35,7 +33,7 @@ tool from Espressif that supports ESP32-P4 silicon revision 3.
 3. Click **Connect**. When the browser asks, pick the display's serial port and
    allow access.
 4. If the tool asks for the chip, select **ESP32-P4**.
-5. Set the flash address to **0x0** and choose `helixrf_hud_full.bin`.
+5. Set the flash address to **0x0** and choose the `.bin` file you downloaded.
 6. Click **Program** and wait until the tool reports it is done.
 7. Unplug the USB cable and power the display again. The HelixRF logo appears,
    then the main screen.
@@ -44,7 +42,7 @@ tool from Espressif that supports ESP32-P4 silicon revision 3.
     With Espressif's esptool:
 
     ```
-    esptool.py --chip esp32p4 write_flash 0x0 helixrf_hud_full.bin
+    esptool.py --chip esp32p4 write_flash 0x0 helixrf-hud-v0.8.3-JC8012P4A1C.bin
     ```
 
     Add `-p COMx` (Windows) or `-p /dev/ttyUSBx` (Linux) if more than one serial
@@ -145,15 +143,22 @@ network radio server is off.
   <figcaption>Firmware page in the web interface.</figcaption>
 </figure>
 
-1. Download the new `helixrf_hud.bin` (see [Download](#1-download)).
-2. Open the web interface and click **Firmware**. **Running** shows the version
-   now installed.
-3. Click **Choose File** and pick `helixrf_hud.bin`.
+1. Download the newest `helixrf-hud-v<version>-JC8012P4A1C.bin` from
+   [GitHub Releases](https://github.com/Helixrf/radio_hud/releases/latest).
+   It is the same kind of file as for the first install.
+2. Open the web interface and click **Firmware**
+   (**http://helixrf-hud.local/update**). **Running** shows the version now
+   installed.
+3. Click **Choose File** and pick the `.bin` file you downloaded.
 4. Click **Upload & install**. The bar shows the progress, and the HUD restarts
    when the upload is done.
 
-The new firmware must run for 90 seconds without problems before the HUD keeps
-it. If it fails, the HUD goes back to the previous version by itself.
+Settings and your licence are kept. The new firmware must run for 90 seconds
+without problems before the HUD keeps it. If it fails, the HUD goes back to the
+previous version by itself.
+
+If you set a [web interface PIN](using/index.md#station), the browser asks for
+it first.
 
 !!! warning
     Keep the HUD powered during the upload.
