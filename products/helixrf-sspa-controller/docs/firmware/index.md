@@ -6,7 +6,7 @@ latest files from either:
 
 - the **Downloads** section of helixrf.com, or
 - the public firmware repository on GitHub:
-  [github.com/s21rc/Helixrf-sspa-V4-public](https://github.com/s21rc/Helixrf-sspa-V4-public).
+  [github.com/Helixrf/SSPA_controller_v4](https://github.com/Helixrf/SSPA_controller_v4).
 
 | Board | File | Example |
 | --- | --- | --- |
