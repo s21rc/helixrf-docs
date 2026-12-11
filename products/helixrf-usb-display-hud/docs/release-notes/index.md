@@ -5,7 +5,16 @@ The latest firmware is always available from
 Install it from the web interface as described in
 [Update the firmware](../getting-started.md#5-update-the-firmware).
 
-## 0.8.3 (latest)
+## 0.8.4 (latest)
+
+- [Set up WiFi with your phone](../getting-started.md#with-your-phone-no-typing-on-the-hud):
+  **Settings → WiFi → Setup with phone** shows two QR codes. The phone joins
+  the HUD's setup hotspot, picks your network and sends the password. No
+  typing on the HUD.
+- **Forget network** on the WiFi tab disconnects the HUD and erases its saved
+  network.
+
+## 0.8.3
 
 First release.
 

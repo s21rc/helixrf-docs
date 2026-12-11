@@ -62,23 +62,58 @@ The web interface, firmware updates and the network radio server need WiFi.
 The display and radio control work without it.
 
 <figure markdown>
-  ![Settings WiFi tab with network name, password, Scan button and a QR code for the web interface](assets/images/settings-wifi.webp){ loading=lazy }
-  <figcaption>Settings → WiFi. The QR code opens the web interface on your phone.</figcaption>
+  ![Settings WiFi tab with network name, password, Scan button, the Setup with phone and Forget network buttons, and a QR code for the web interface](assets/images/settings-wifi.webp){ loading=lazy }
+  <figcaption>Settings → WiFi. The QR code on the right opens the web interface on your phone.</figcaption>
 </figure>
 
-1. On the main screen, tap **SETTINGS** (bottom right).
-2. Open the **WiFi** tab.
-3. Tap **Scan**, then pick your network from the list. Or type the name in
+On the main screen, tap **SETTINGS** (bottom right) and open the **WiFi** tab.
+There are two ways to connect.
+
+### With your phone (no typing on the HUD)
+
+<figure markdown>
+  ![Set up WiFi with your phone: a QR code to join the setup hotspot, a QR code to open the setup page, the status line and the countdown](assets/images/wifi-phone-setup.webp){ loading=lazy }
+  <figcaption>Setup with phone. Left: join the HUD's setup hotspot. Right: open the setup page.</figcaption>
+</figure>
+
+1. Tap **Setup with phone**. The HUD shows two QR codes.
+2. Scan the **left** QR code with your phone's camera and join the network it
+   offers. This is the HUD's own setup hotspot, named `HelixRF-` and four
+   digits. Its name and password are also shown under the code if you prefer
+   to type them.
+3. The setup page opens on the phone by itself. If it does not, scan the
+   **right** QR code, or open **http://192.168.4.1/** in the phone's browser.
+4. Tap your network in the list and type its password. For a hidden network,
+   type its name in **Network name**. Tap **Connect**.
+5. Watch the HUD: it shows **Connecting to** your network and then
+   **Connected to** it. The phone leaves the setup hotspot by itself; you can
+   close the page.
+
+If the HUD shows **Could not join** (for example *wrong password*), tap
+**Retry** and start again from step 2: each try uses a new hotspot password.
+Tap **Cancel** at any time to stop; the HUD then rejoins the network it had
+before. The setup hotspot closes by itself after 10 minutes.
+
+### On the HUD
+
+1. Tap **Scan**, then pick your network from the list. Or type the name in
    **Network (SSID)**.
-4. Type the **Password**.
-5. Tap **Save & Connect**.
+2. Type the **Password**.
+3. Tap **Save & Connect**.
 
-When the HUD is connected, the tab shows **Connected to** your network and the
-signal strength in dBm. The WiFi icon at the top of the main screen turns green.
+### When it is connected
 
-To open the web interface, scan the QR code with your phone, or type
-**http://helixrf-hud.local/** in a browser on the same network. If that name
-does not work on your computer, use the IP address shown under the QR code.
+The tab shows **Connected to** your network and the signal strength in dBm.
+The WiFi icon at the top of the main screen turns green.
+
+To open the web interface, scan the QR code on the right of the WiFi tab with
+your phone, or type **http://helixrf-hud.local/** in a browser on the same
+network. If that name does not work on your computer, use the IP address shown
+under the QR code.
+
+To disconnect the HUD and erase its saved network, tap **Forget network** and
+confirm with **Forget**. The HUD stays offline, also after a restart, until
+you set up WiFi again.
 
 ## 4. Activate your licence
 

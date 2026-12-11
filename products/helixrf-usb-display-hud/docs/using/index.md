@@ -297,7 +297,7 @@ are saved in the HUD and kept after power-off.
 
 | Tab | Use it to |
 |---|---|
-| **WiFi** | Connect to your WiFi. See [Getting started](../getting-started.md#3-connect-to-wifi). |
+| **WiFi** | Connect to your WiFi, by typing on the HUD or with **Setup with phone**, and **Forget network**. See [Getting started](../getting-started.md#3-connect-to-wifi). |
 | **Station** | Set your own call sign, the web interface PIN and install statistics. |
 | **Radio** | Choose the radio and set up the network radio server. See [Setup](../setup/index.md). |
 | **Display** | Backlight, scope colours, meter face, touch calibration. |

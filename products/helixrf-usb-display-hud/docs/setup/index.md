@@ -122,6 +122,7 @@ found, the CI-V link and the firmware.
 | Decode page shows no audio | The radio's USB audio codec must be listed under **USB host** in **Settings → Status**. |
 | FT8 / FT4 decodes nothing | The clock must be right: FT8 needs UTC within about a second. The HUD sets its clock from the internet, so it needs WiFi. |
 | Display flickers or the radio's USB drops while a PC is also plugged into the HUD | This is a ground loop between the PC and the radio. Unplug the PC, or use a USB isolator. The HUD reconnects to the radio by itself and counts the drops as **USB resets** on the Status tab. |
+| The setup page does not open on the phone (Setup with phone) | Make sure the phone is on the `HelixRF-…` hotspot, then scan the right QR code or open **http://192.168.4.1/**. If the phone warns that the hotspot has no internet, choose to stay connected. |
 | `helixrf-hud.local` does not open | Use the IP address from **Settings → WiFi** instead. Some computers and phones do not support `.local` names. |
 | Touch is offset | Run **Calibrate touch** in **Settings → Display**. See [Using the app](../using/index.md#display). |
 | wfview cannot log in | Check the username and password in **Settings → Radio**, that **Server on** is set, and that the HUD has a licence or a running trial. |
