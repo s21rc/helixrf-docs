@@ -896,18 +896,42 @@ amplifier, but WiFi is needed for firmware updates.</p>
 <h2 id="wifi">WiFi<a class="headerlink" href="#wifi" title="Permanent link">&para;</a></h2>
 <p>Menu → <strong>Network</strong>.</p>
 <figure>
-<p><img alt="Network settings with current network, address and SCAN button" loading="lazy" src="../../assets/images/settings-network.webp" />
+<p><img alt="Network settings with current network, address, Setup with phone and Forget network buttons, and the scanned networks" loading="lazy" src="../../assets/images/settings-network.webp" />
   </p>
 <figcaption>Network settings.</figcaption>
 </figure>
+<p>You can join your WiFi network on the display itself, or from your phone.</p>
+<p><strong>On the display:</strong></p>
 <ol>
 <li>Tap <strong>SCAN</strong>. The networks in range appear on the right.</li>
 <li>Tap your network, type the password and tap <strong>Connect</strong>.</li>
 <li><strong>WiFi SSID</strong> and <strong>IP</strong> show the connection, and the <strong>WiFi</strong> chip on the
    main screen lights.</li>
 </ol>
+<p><strong>From your phone</strong> (no typing on the touchscreen):</p>
+<ol>
+<li>Tap <strong>Setup with phone</strong>. The display opens its own setup hotspot and shows
+   two QR codes.</li>
+<li>Scan the left code with the phone's camera to join the hotspot. Its name
+   (<strong>HelixRF-SSPA-</strong> and four digits) and one-time password are also printed
+   under the code.</li>
+<li>The setup page usually opens by itself. If it does not, scan the right code
+   or browse to <strong>http://192.168.4.1/</strong>.</li>
+<li>On the phone, pick your network, enter its password and tap <strong>Connect</strong>.
+   The display then shows <strong>Connected to</strong> <em>your network</em>, or the reason it
+   could not join; tap <strong>Retry</strong> to try again.</li>
+</ol>
+<figure>
+<p><img alt="Set up WiFi with your phone: a QR code to join the setup hotspot, with its name and password, and a QR code to open the setup page" loading="lazy" src="../../assets/images/settings-network-phone.webp" />
+  </p>
+<figcaption>Setup with phone.</figcaption>
+</figure>
+<p>The setup hotspot closes by itself after 10 minutes, or when you tap
+<strong>Cancel</strong>.</p>
 <p>The display remembers the network and reconnects at power-up. <strong>Disconnect</strong>
-drops it. On your network the amplifier is reachable as
+drops it. <strong>Forget network</strong> disconnects and erases the saved network, so the
+display stays offline until you set up WiFi again.</p>
+<p>On your network the amplifier is reachable as
 <strong>http://helixrf-sspa4.local/</strong> (or by the IP address shown).</p>
 <p><strong>Enable LAN</strong> is reserved and has no effect in firmware 105. To switch WiFi
 off quickly, use <strong>AIRPLANE MODE</strong> in <a href="../../using/#quick-action">Quick Action</a>.</p>
