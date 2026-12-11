@@ -9,7 +9,7 @@ in manual you choose the band on the main screen.
 Menu → **Band Data**.
 
 <figure markdown>
-  ![Band Data page with tiles for Voltage, BCD, CAT/CI-V and RF-Sense, the selection method and the rig profile](../assets/images/settings-band-data.webp){ loading=lazy }
+  ![Band Data page with tiles for Voltage, BCD and CAT/CI-V, the selection method and the rig profile](../assets/images/settings-band-data.webp){ loading=lazy }
   <figcaption>Band Data.</figcaption>
 </figure>
 

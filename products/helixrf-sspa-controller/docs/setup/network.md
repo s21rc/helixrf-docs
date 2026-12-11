@@ -9,17 +9,45 @@ amplifier, but WiFi is needed for firmware updates.
 Menu → **Network**.
 
 <figure markdown>
-  ![Network settings with current network, address and SCAN button](../assets/images/settings-network.webp){ loading=lazy }
+  ![Network settings with current network, address, Setup with phone and Forget network buttons, and the scanned networks](../assets/images/settings-network.webp){ loading=lazy }
   <figcaption>Network settings.</figcaption>
 </figure>
+
+You can join your WiFi network on the display itself, or from your phone.
+
+**On the display:**
 
 1. Tap **SCAN**. The networks in range appear on the right.
 2. Tap your network, type the password and tap **Connect**.
 3. **WiFi SSID** and **IP** show the connection, and the **WiFi** chip on the
    main screen lights.
 
+**From your phone** (no typing on the touchscreen):
+
+1. Tap **Setup with phone**. The display opens its own setup hotspot and shows
+   two QR codes.
+2. Scan the left code with the phone's camera to join the hotspot. Its name
+   (**HelixRF-SSPA-** and four digits) and one-time password are also printed
+   under the code.
+3. The setup page usually opens by itself. If it does not, scan the right code
+   or browse to **http://192.168.4.1/**.
+4. On the phone, pick your network, enter its password and tap **Connect**.
+   The display then shows **Connected to** *your network*, or the reason it
+   could not join; tap **Retry** to try again.
+
+<figure markdown>
+  ![Set up WiFi with your phone: a QR code to join the setup hotspot, with its name and password, and a QR code to open the setup page](../assets/images/settings-network-phone.webp){ loading=lazy }
+  <figcaption>Setup with phone.</figcaption>
+</figure>
+
+The setup hotspot closes by itself after 10 minutes, or when you tap
+**Cancel**.
+
 The display remembers the network and reconnects at power-up. **Disconnect**
-drops it. On your network the amplifier is reachable as
+drops it. **Forget network** disconnects and erases the saved network, so the
+display stays offline until you set up WiFi again.
+
+On your network the amplifier is reachable as
 **http://helixrf-sspa4.local/** (or by the IP address shown).
 
 **Enable LAN** is reserved and has no effect in firmware 105. To switch WiFi
