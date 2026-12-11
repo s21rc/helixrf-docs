@@ -488,6 +488,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3. Connect to WiFi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-your-phone-no-typing-on-the-hud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With your phone (no typing on the HUD)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-the-hud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On the HUD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-it-is-connected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When it is connected
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -763,6 +802,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3. Connect to WiFi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-your-phone-no-typing-on-the-hud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With your phone (no typing on the HUD)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-the-hud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On the HUD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-it-is-connected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When it is connected
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -884,23 +962,53 @@ web interface. See <a href="#5-update-the-firmware">Update the firmware</a>.</p>
 <p>The web interface, firmware updates and the network radio server need WiFi.
 The display and radio control work without it.</p>
 <figure>
-<p><img alt="Settings WiFi tab with network name, password, Scan button and a QR code for the web interface" loading="lazy" src="../assets/images/settings-wifi.webp" />
+<p><img alt="Settings WiFi tab with network name, password, Scan button, the Setup with phone and Forget network buttons, and a QR code for the web interface" loading="lazy" src="../assets/images/settings-wifi.webp" />
   </p>
-<figcaption>Settings → WiFi. The QR code opens the web interface on your phone.</figcaption>
+<figcaption>Settings → WiFi. The QR code on the right opens the web interface on your phone.</figcaption>
+</figure>
+<p>On the main screen, tap <strong>SETTINGS</strong> (bottom right) and open the <strong>WiFi</strong> tab.
+There are two ways to connect.</p>
+<h3 id="with-your-phone-no-typing-on-the-hud">With your phone (no typing on the HUD)<a class="headerlink" href="#with-your-phone-no-typing-on-the-hud" title="Permanent link">&para;</a></h3>
+<figure>
+<p><img alt="Set up WiFi with your phone: a QR code to join the setup hotspot, a QR code to open the setup page, the status line and the countdown" loading="lazy" src="../assets/images/wifi-phone-setup.webp" />
+  </p>
+<figcaption>Setup with phone. Left: join the HUD's setup hotspot. Right: open the setup page.</figcaption>
 </figure>
 <ol>
-<li>On the main screen, tap <strong>SETTINGS</strong> (bottom right).</li>
-<li>Open the <strong>WiFi</strong> tab.</li>
+<li>Tap <strong>Setup with phone</strong>. The HUD shows two QR codes.</li>
+<li>Scan the <strong>left</strong> QR code with your phone's camera and join the network it
+   offers. This is the HUD's own setup hotspot, named <code>HelixRF-</code> and four
+   digits. Its name and password are also shown under the code if you prefer
+   to type them.</li>
+<li>The setup page opens on the phone by itself. If it does not, scan the
+   <strong>right</strong> QR code, or open <strong>http://192.168.4.1/</strong> in the phone's browser.</li>
+<li>Tap your network in the list and type its password. For a hidden network,
+   type its name in <strong>Network name</strong>. Tap <strong>Connect</strong>.</li>
+<li>Watch the HUD: it shows <strong>Connecting to</strong> your network and then
+   <strong>Connected to</strong> it. The phone leaves the setup hotspot by itself; you can
+   close the page.</li>
+</ol>
+<p>If the HUD shows <strong>Could not join</strong> (for example <em>wrong password</em>), tap
+<strong>Retry</strong> and start again from step 2: each try uses a new hotspot password.
+Tap <strong>Cancel</strong> at any time to stop; the HUD then rejoins the network it had
+before. The setup hotspot closes by itself after 10 minutes.</p>
+<h3 id="on-the-hud">On the HUD<a class="headerlink" href="#on-the-hud" title="Permanent link">&para;</a></h3>
+<ol>
 <li>Tap <strong>Scan</strong>, then pick your network from the list. Or type the name in
    <strong>Network (SSID)</strong>.</li>
 <li>Type the <strong>Password</strong>.</li>
 <li>Tap <strong>Save &amp; Connect</strong>.</li>
 </ol>
-<p>When the HUD is connected, the tab shows <strong>Connected to</strong> your network and the
-signal strength in dBm. The WiFi icon at the top of the main screen turns green.</p>
-<p>To open the web interface, scan the QR code with your phone, or type
-<strong>http://helixrf-hud.local/</strong> in a browser on the same network. If that name
-does not work on your computer, use the IP address shown under the QR code.</p>
+<h3 id="when-it-is-connected">When it is connected<a class="headerlink" href="#when-it-is-connected" title="Permanent link">&para;</a></h3>
+<p>The tab shows <strong>Connected to</strong> your network and the signal strength in dBm.
+The WiFi icon at the top of the main screen turns green.</p>
+<p>To open the web interface, scan the QR code on the right of the WiFi tab with
+your phone, or type <strong>http://helixrf-hud.local/</strong> in a browser on the same
+network. If that name does not work on your computer, use the IP address shown
+under the QR code.</p>
+<p>To disconnect the HUD and erase its saved network, tap <strong>Forget network</strong> and
+confirm with <strong>Forget</strong>. The HUD stays offline, also after a restart, until
+you set up WiFi again.</p>
 <h2 id="4-activate-your-licence">4. Activate your licence<a class="headerlink" href="#4-activate-your-licence" title="Permanent link">&para;</a></h2>
 <p>The HUD has a <strong>Device ID</strong>, made from the hardware. Your licence key is an
 <strong>activation code</strong> (108 characters) made for that Device ID, so it works on
