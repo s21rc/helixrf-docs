@@ -611,10 +611,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#084-latest" class="md-nav__link">
+  <a href="#085-latest" class="md-nav__link">
     <span class="md-ellipsis">
       
-        0.8.4 (latest)
+        0.8.5 (latest)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#084" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.8.4
       
     </span>
   </a>
@@ -675,10 +686,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#084-latest" class="md-nav__link">
+  <a href="#085-latest" class="md-nav__link">
     <span class="md-ellipsis">
       
-        0.8.4 (latest)
+        0.8.5 (latest)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#084" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.8.4
       
     </span>
   </a>
@@ -718,7 +740,26 @@
 <a href="https://github.com/Helixrf/radio_hud/releases/latest">GitHub → Helixrf/radio_hud → Releases</a>.
 Install it from the web interface as described in
 <a href="../getting-started/#5-update-the-firmware">Update the firmware</a>.</p>
-<h2 id="084-latest">0.8.4 (latest)<a class="headerlink" href="#084-latest" title="Permanent link">&para;</a></h2>
+<h2 id="085-latest">0.8.5 (latest)<a class="headerlink" href="#085-latest" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Support for a 7-inch display (Guition JC1060P470C, 1024 × 600).</li>
+<li>Support for displays with ESP32-P4 chip revision v1.x. There is now one file
+  for each display and chip revision:
+  <a href="../getting-started/#which-file">which file?</a></li>
+<li>The HUD refuses a firmware file made for another display.</li>
+<li><a href="../setup/#demo-radio">Demo radio</a>: a tour of every screen with
+  simulated signals, no radio needed. A new HUD starts with it until you choose
+  your radio.</li>
+<li>Cleaner HELIXRF logo on the start screen and the Info screen.</li>
+<li>The Info screen shows which display the firmware is for.</li>
+<li>The network log port (TCP 2323) and its built-in key are removed.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Updating from 0.8.4 or earlier</p>
+<p>Choose the file with the same display name as the one you installed, ending
+in <code>chipv3</code>. Older versions do not check the display model.</p>
+</div>
+<h2 id="084">0.8.4<a class="headerlink" href="#084" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../getting-started/#with-your-phone-no-typing-on-the-hud">Set up WiFi with your phone</a>:
   <strong>Settings → WiFi → Setup with phone</strong> shows two QR codes. The phone joins
@@ -749,7 +790,7 @@ Install it from the web interface as described in
 <li>Network radio server for wfview and similar LAN-radio software, with remote
   transmit off by default.</li>
 <li>Licence activation by Device ID, and a 14-day trial.</li>
-<li>One firmware file for both the first USB install and updates over WiFi.</li>
+<li>The same firmware file for the first USB install and updates over WiFi.</li>
 </ul>
 
 

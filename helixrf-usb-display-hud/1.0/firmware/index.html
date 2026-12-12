@@ -695,8 +695,8 @@ What changed in each version is in the <a href="../release-notes/">release notes
 </thead>
 <tbody>
 <tr>
-<td><code>helixrf-hud-v&lt;version&gt;-JC8012P4A1C.bin</code></td>
-<td>The firmware. The same file is used for the first install over USB and for updates over WiFi. <code>JC8012P4A1C</code> is the display it is made for.</td>
+<td><code>helixrf-hud-v&lt;version&gt;-&lt;display&gt;-&lt;chip&gt;.bin</code></td>
+<td>The firmware, one file for each display model and chip revision. The same file is used for the first install over USB and for updates over WiFi. See <a href="../getting-started/#which-file">which file to choose</a>.</td>
 </tr>
 <tr>
 <td><code>SHA256SUMS.txt</code></td>
@@ -715,9 +715,10 @@ What changed in each version is in the <a href="../release-notes/">release notes
 <details class="note">
 <summary>Check the download (optional)</summary>
 <p>On Windows, in the download folder:</p>
-<div class="highlight"><pre><span></span><code>certutil -hashfile helixrf-hud-v0.8.3-JC8012P4A1C.bin SHA256
+<div class="highlight"><pre><span></span><code>certutil -hashfile helixrf-hud-v&lt;version&gt;-&lt;display&gt;-&lt;chip&gt;.bin SHA256
 </code></pre></div>
-<p>On macOS or Linux: <code>shasum -a 256 helixrf-hud-v0.8.3-JC8012P4A1C.bin</code>.
+<p>On macOS or Linux:
+<code>shasum -a 256 helixrf-hud-v&lt;version&gt;-&lt;display&gt;-&lt;chip&gt;.bin</code>.
 The result must match the line for that file in <code>SHA256SUMS.txt</code>.</p>
 </details>
 <h2 id="check-your-version">Check your version<a class="headerlink" href="#check-your-version" title="Permanent link">&para;</a></h2>
@@ -732,15 +733,17 @@ The result must match the line for that file in <code>SHA256SUMS.txt</code>.</p>
 esptool. Step by step: <a href="../getting-started/#2-install">Getting started → Install</a>.</p>
 <h2 id="update-wifi">Update (WiFi)<a class="headerlink" href="#update-wifi" title="Permanent link">&para;</a></h2>
 <p>Once the HUD is on your WiFi, update it from the web interface: open the
-<strong>Firmware</strong> page (<strong>http://helixrf-hud.local/update</strong>), choose the downloaded
-<code>.bin</code> file and click <strong>Upload &amp; install</strong>.
+<strong>Firmware</strong> page (<strong>http://helixrf-hud.local/update</strong>), choose the <code>.bin</code> file
+for your display and chip, and click <strong>Upload &amp; install</strong>.
 Step by step: <a href="../getting-started/#5-update-the-firmware">Getting started → Update the firmware</a>.</p>
 <p>Settings and your licence are kept. A file that is not HelixRF HUD firmware is
-refused before anything is written.</p>
+refused, and so is a file for another display model (from 0.8.5) or another chip
+revision. The HUD then keeps running the firmware it has.</p>
 <h2 id="if-an-update-fails">If an update fails<a class="headerlink" href="#if-an-update-fails" title="Permanent link">&para;</a></h2>
 <p>The new firmware must run for 90 seconds without problems before the HUD keeps
 it. If it fails, the HUD goes back to the previous version by itself.</p>
-<p>If the display does not start at all, install the firmware over USB again, as
+<p>If the display does not start at all, check that the file matches your display
+and its <a href="../getting-started/#which-file">chip revision</a>, then install the firmware over USB again, as
 for the <a href="../getting-started/#2-install">first install</a>. Unplug the radio's USB
 cable from the display first.</p>
 <p><a class="md-button" href="../release-notes/">Release notes →</a></p>
