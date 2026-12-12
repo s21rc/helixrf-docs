@@ -974,6 +974,10 @@ built-in USB sound card, such as the IC-7300.</p>
 <td>Serial speed: 4800 to 115200. Must match the radio's CI-V USB baud rate.</td>
 </tr>
 <tr>
+<td><strong>Sync radio clock</strong></td>
+<td>Sets the radio's date and time from the internet each time the radio connects. The HUD keeps the UTC offset set in the radio. If the model cannot do it, the line below the switch says so.</td>
+</tr>
+<tr>
 <td><strong>Serial format</strong> (web only)</td>
 <td>8N1 or 8N2, for Yaesu and Kenwood radios.</td>
 </tr>
@@ -990,6 +994,11 @@ and no licence. A new HUD starts with it.</p>
   <strong>Settings → Radio</strong> and tap <strong>Apply</strong>.</li>
 <li><strong>Show it again:</strong> choose <strong>Demo</strong> as the brand and tap <strong>Apply</strong>.</li>
 </ul>
+<figure>
+<p><img alt="Main screen running the demo radio: simulated SSB signals on 20 m and an orange DEMO label at the bottom left" loading="lazy" src="../assets/images/demo-radio.webp" />
+  </p>
+<figcaption>The demo radio. All signals are simulated.</figcaption>
+</figure>
 <p>While the demo runs, <strong>DEMO</strong> is shown on the screen, and the DX cluster
 connection and the network radio server are off.</p>
 <h2 id="radio-menu-settings">Radio menu settings<a class="headerlink" href="#radio-menu-settings" title="Permanent link">&para;</a></h2>
@@ -1107,6 +1116,18 @@ found, the CI-V link and the firmware.</p>
 <tr>
 <td><code>helixrf-hud.local</code> does not open</td>
 <td>Use the IP address from <strong>Settings → WiFi</strong> instead. Some computers and phones do not support <code>.local</code> names.</td>
+</tr>
+<tr>
+<td>Touch does not react at all</td>
+<td>Remove all power from the display, including the radio's USB cable, for 30 seconds. Then connect it again.</td>
+</tr>
+<tr>
+<td>No <strong>PROPAGATION</strong> button</td>
+<td>The map is switched off in <strong>Settings → Propagation</strong>, or the firmware is older than 0.8.6.</td>
+</tr>
+<tr>
+<td>The propagation map is old or missing</td>
+<td>The HUD needs WiFi with internet. <strong>Settings → Propagation</strong> shows the state on the <strong>Updates</strong> line. Without a licence or the trial, the map is loaded once after each power-on.</td>
 </tr>
 <tr>
 <td>Touch is offset</td>
