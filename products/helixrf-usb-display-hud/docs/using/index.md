@@ -56,7 +56,8 @@ left is the radio's scope mode. The white line marks the operating frequency.
 
 **Tap the spectrum or the waterfall to tune there** (in 100 Hz steps).
 
-The buttons under the waterfall open the other screens: **MAP** the
+The buttons under the waterfall open the other screens: **PROPAGATION** the
+[propagation map](#propagation-map), **MAP** the
 [grayline map](#grayline-map), **CLUSTER** the [DX cluster](#dx-cluster),
 **DECODE** the [decode screen](#decode-screen) and **SETTINGS**
 [Settings](#settings).
@@ -271,8 +272,9 @@ Tap **MAP** on the main screen.
 The map shows the countries with their DXCC prefixes, and the part of the world
 in daylight, twilight and night for the current time. The grayline, the
 twilight band between day and night, is where long-distance propagation is
-often best. The yellow dot marks where the sun is overhead; the text next to the
-title gives its position. The map updates every minute, and the clock at the top
+often best. The sun symbol marks where the sun is overhead; the text next to the
+title gives its position. The house marks your own
+[grid square](#station) (from 0.8.6). The map updates every minute, and the clock at the top
 shows UTC.
 
 **Spots:** with **SPOTS ON**, the map draws a line from each spotter to the
@@ -289,6 +291,53 @@ shows the cluster state instead.
 The clock must be set from the internet for the shading to be right. Until it
 is, the text next to the title says **clock not synced yet**.
 
+## Propagation map
+
+Experimental, from firmware 0.8.6. Tap **PROPAGATION** on the main screen or on
+the grayline map.
+
+<figure markdown>
+  ![World map coloured by MUF from blue to red, with the grayline, the sun, a house at the own grid square, solar indices and the MHz colour bar](../assets/images/propagation-map.webp){ loading=lazy }
+  <figcaption>Propagation map for the current UTC hour.</figcaption>
+</figure>
+
+The colours show the **MUF** (maximum usable frequency) for a 3000 km path: the
+highest frequency the ionosphere is expected to reflect at that place. They are
+the same colours as in HamClock, from 0 to 35 MHz; higher values are red too.
+
+**How to read it:** look at the colour about halfway between you and the station
+you want to work. A band works best a little below the MUF there. For example,
+orange to red (28 MHz and up) is good for 10 m. Dark blue (8 MHz) leaves only
+the low bands.
+
+| On the map | Meaning |
+|---|---|
+| Solid white line | The grayline: sunrise and sunset. |
+| Dashed white line | The end of twilight. |
+| Sun | Where the sun is overhead. |
+| House | Your [grid square](#station). |
+| **SFI** | Solar flux index. Higher usually means better conditions on the high bands. |
+| **A**, **K** | Geomagnetic activity: A for the day before, K for the last 3 hours. Low is good. The text turns amber from K 5 (geomagnetic storm). |
+
+The text next to the title shows the UTC hour of the map, the sunspot number
+(**SSN**) and how long ago the map was updated.
+
+The map is a forecast for a typical day of the month, calculated from the
+sunspot number. SFI, A and K are measured values for information; they do not
+change the colours. Sporadic-E openings, common on 10 m and 6 m, are not shown.
+
+**Updates:** with a licence or during the trial, the HUD gets a new map every
+hour. Otherwise it gets one map after each power-on. Without internet, the last
+map stays on the screen with its age.
+
+!!! warning "Experimental, provided as is"
+    The propagation map needs the HelixRF server and outside data sources. It
+    may be wrong or late, change, or stop working at any time, and comes without
+    any warranty. The other functions of the HUD do not depend on it.
+
+Sources: VOACAP (NTIA/ITS) for the map; NOAA Space Weather Prediction Center for
+the sunspot number, solar flux, A and K index.
+
 ## Settings
 
 Tap **SETTINGS** on the main screen. The tabs are on the left. **Info** opens the
@@ -298,23 +347,29 @@ are saved in the HUD and kept after power-off.
 | Tab | Use it to |
 |---|---|
 | **WiFi** | Connect to your WiFi, by typing on the HUD or with **Setup with phone**, and **Forget network**. See [Getting started](../getting-started.md#3-connect-to-wifi). |
-| **Station** | Set your own call sign, the web interface PIN and install statistics. |
+| **Station** | Set your own call sign, your grid square, the web interface PIN and install statistics. |
 | **Radio** | Choose the radio and set up the network radio server. See [Setup](../setup/index.md). |
 | **Display** | Backlight, scope colours, meter face, touch calibration. |
+| **Propagation** | Switch the [propagation map](#propagation-map) on or off and see its state (from 0.8.6). |
 | **Licence** | Activate a licence or start the trial. See [Getting started](../getting-started.md#4-activate-your-licence). |
 | **Status** | Check WiFi, USB, CI-V and firmware. See [Troubleshooting](../setup/index.md#troubleshooting). |
 
 ### Station
 
 <figure markdown>
-  ![Settings Station tab with the own call sign field, the web interface PIN keypad and the install statistics switch](../assets/images/settings-station.webp){ loading=lazy }
-  <figcaption>Settings → Station.</figcaption>
+  ![Settings Station tab with the own call sign and grid square fields, the web interface PIN keypad and the install statistics switch](../assets/images/settings-station.webp){ loading=lazy }
+  <figcaption>Settings → Station. The grid square is blurred in this picture.</figcaption>
 </figure>
 
 **Own callsign:** type your call sign and tap **Save**. Allowed characters are
 A–Z, 0–9 and `/`. FT8 and FT4 messages with your call sign are highlighted, and
 so are [DX cluster](#dx-cluster) spots of your call sign. The DX cluster also
 logs in with this call sign.
+
+**Grid square** (from 0.8.6): type your Maidenhead locator with 4 or 6
+characters, for example `FN31` or `FN31pr`, and tap **Save**. It places the house
+on the [propagation map](#propagation-map) and the
+[grayline map](#grayline-map). It stays in the HUD and is not sent to HelixRF.
 
 **Web interface PIN:** protects the [web interface](#web-interface) from other
 people on your network. Type 4 digits on the keypad and tap **Save**; the
@@ -327,7 +382,8 @@ password.
 **Install statistics:** when on, the HUD sends its Device ID, model, firmware
 version and licence state to helixrf.com once after each start, so HelixRF
 knows how many HUDs are in use. Nothing else is sent. Switch it off to stop
-this; it is on from the factory.
+this; it is on from the factory. From 0.8.6 it is sent over an encrypted (HTTPS)
+connection.
 
 ### Display
 
@@ -339,7 +395,7 @@ this; it is on from the factory.
 | Setting | What it does |
 |---|---|
 | **Backlight** | Screen brightness. |
-| **Calibrate touch** | Starts the touch calibration (see below). |
+| **Calibrate touch** | Starts the [touch calibration](#touch-calibration). Only on displays that need it, for example the JC8012P4A1C. |
 | **Spectrum fill colour** | Colour under the spectrum trace: Blue, Cyan, Green, Amber, Orange, Red, Purple or Grey. |
 | **Spectrum outline colour** | Colour of the trace line: Grey, Light, White, Cyan, Green, Yellow, Orange, or Off. |
 | **Waterfall intensity** | Higher makes weak signals brighter in the waterfall. 50 % is neutral. |
@@ -348,8 +404,33 @@ this; it is on from the factory.
 | **Spectrum peak hold** | Off, Short (1 s) or Long (3 s). |
 | **Reset to default** | Puts the scope settings back to the factory values. |
 
+### Propagation
+
+From firmware 0.8.6.
+
+<figure markdown>
+  ![Settings Propagation tab with the on/off switch, map and solar data status, sources and the Open map button](../assets/images/settings-propagation.webp){ loading=lazy }
+  <figcaption>Settings → Propagation. The grid square is blurred in this picture.</figcaption>
+</figure>
+
+**Get the propagation map from the HelixRF server:** switch it off if you do not
+want the map. The HUD then does not contact the map server, and the
+**PROPAGATION** buttons disappear. The setting is also on the web
+[Settings](#settings_1) page.
+
+| Line | Shows |
+|---|---|
+| **Map** | The hour of the map, the sunspot number and when it was updated. |
+| **Solar data** | SFI, A and K index, and when NOAA issued them. |
+| **Updates** | How often the HUD gets a new map, or what is wrong. |
+| **Home** | Your grid square from the Station tab. |
+
+To get the map, the HUD sends its Device ID and its licence code or a trial
+signature to the HelixRF server over an encrypted connection.
+
 ### Touch calibration
 
+Only on displays with a **Calibrate touch** button, for example the JC8012P4A1C.
 Touch works out of the box. If touches land in the wrong place, calibrate:
 
 1. Tap **Settings → Display → Calibrate touch**, or open
@@ -444,18 +525,18 @@ vertically.
 </figure>
 
 **Radio** shows the frequency, mode, filter, receive or transmit, and whether
-CI-V is working. **Device** shows the firmware version, WiFi, call sign,
+CI-V is working. **Device** shows the firmware version, WiFi, call sign and grid square,
 Device ID with the licence state, and uptime.
 
 ### Settings
 
 <figure markdown>
-  ![Web Settings page with Station, Radio, Network radio server and WiFi sections](../assets/images/web-settings.webp){ loading=lazy }
+  ![Web Settings page with Station, Propagation, Radio, Network radio server and WiFi sections](../assets/images/web-settings.webp){ loading=lazy }
   <figcaption>Settings page in the web interface.</figcaption>
 </figure>
 
-The same settings as on the screen, in four sections: **Station**, **Radio**,
-**Network radio server** and **WiFi**. Change what you need and click **Save**
+The same settings as on the screen, in five sections: **Station**,
+**Propagation**, **Radio**, **Network radio server** and **WiFi**. Change what you need and click **Save**
 at the bottom. Leave a password field empty to keep the current password.
 
 ### Licence, Info and Firmware

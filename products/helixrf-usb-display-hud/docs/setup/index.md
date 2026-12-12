@@ -56,6 +56,7 @@ The USB icon at the top of the main screen turns green when the radio answers.
 | **Radio model** | Sets the default CI-V address and baud rate for that model. |
 | **CI-V address** | The radio's CI-V address. Use the model's default unless you changed it in the radio. |
 | **USB baud** | Serial speed: 4800 to 115200. Must match the radio's CI-V USB baud rate. |
+| **Sync radio clock** | Sets the radio's date and time from the internet each time the radio connects. The HUD keeps the UTC offset set in the radio. If the model cannot do it, the line below the switch says so. |
 | **Serial format** (web only) | 8N1 or 8N2, for Yaesu and Kenwood radios. |
 
 ## Demo radio
@@ -69,6 +70,11 @@ and no licence. A new HUD starts with it.
 - **Leave the demo:** choose your **Brand** and **Radio model** in
   **Settings → Radio** and tap **Apply**.
 - **Show it again:** choose **Demo** as the brand and tap **Apply**.
+
+<figure markdown>
+  ![Main screen running the demo radio: simulated SSB signals on 20 m and an orange DEMO label at the bottom left](../assets/images/demo-radio.webp){ loading=lazy }
+  <figcaption>The demo radio. All signals are simulated.</figcaption>
+</figure>
 
 While the demo runs, **DEMO** is shown on the screen, and the DX cluster
 connection and the network radio server are off.
@@ -140,6 +146,9 @@ found, the CI-V link and the firmware.
 | Display flickers or the radio's USB drops while a PC is also plugged into the HUD | This is a ground loop between the PC and the radio. Unplug the PC, or use a USB isolator. The HUD reconnects to the radio by itself and counts the drops as **USB resets** on the Status tab. |
 | The setup page does not open on the phone (Setup with phone) | Make sure the phone is on the `HelixRF-…` hotspot, then scan the right QR code or open **http://192.168.4.1/**. If the phone warns that the hotspot has no internet, choose to stay connected. |
 | `helixrf-hud.local` does not open | Use the IP address from **Settings → WiFi** instead. Some computers and phones do not support `.local` names. |
+| Touch does not react at all | Remove all power from the display, including the radio's USB cable, for 30 seconds. Then connect it again. |
+| No **PROPAGATION** button | The map is switched off in **Settings → Propagation**, or the firmware is older than 0.8.6. |
+| The propagation map is old or missing | The HUD needs WiFi with internet. **Settings → Propagation** shows the state on the **Updates** line. Without a licence or the trial, the map is loaded once after each power-on. |
 | Touch is offset | Run **Calibrate touch** in **Settings → Display**. See [Using the app](../using/index.md#display). |
 | wfview cannot log in | Check the username and password in **Settings → Radio**, that **Server on** is set, and that the HUD has a licence or a running trial. |
 

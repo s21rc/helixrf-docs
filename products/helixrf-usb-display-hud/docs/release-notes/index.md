@@ -5,7 +5,21 @@ The latest firmware is always available from
 Install it from the web interface as described in
 [Update the firmware](../getting-started.md#5-update-the-firmware).
 
-## 0.8.5 (latest)
+## 0.8.6 (latest)
+
+- [Propagation map](../using/index.md#propagation-map) (experimental): a world
+  map of the MUF in the HamClock colours, updated every hour, with the solar
+  flux, A and K index. Needs the HelixRF server and outside data sources.
+- [Grid square](../using/index.md#station) in **Settings → Station**. Your home
+  is marked on the propagation map and the grayline map.
+- New tab [Settings → Propagation](../using/index.md#propagation), with a switch
+  to turn the map off.
+- New sun symbol on the grayline map.
+- The install statistics are sent over HTTPS.
+- JC8012P4A1C display: if the touch chip does not start, the HUD tries a second
+  way to start it.
+
+## 0.8.5
 
 - Support for a 7-inch display (Guition JC1060P470C, 1024 × 600).
 - Support for displays with ESP32-P4 chip revision v1.x. There is now one file

@@ -11,8 +11,8 @@ The HelixRF USB Display HUD is a large touch display for your radio. It reads th
 radio over USB and shows the frequency, mode, meters and the spectrum scope with
 waterfall. You can change band, mode and filter from the
 screen, decode FT8, FT4, CW and RTTY, follow DX cluster spots on a list and a
-grayline world map, and follow the radio from a web browser on your home
-network.
+grayline world map, see the HF propagation on a MUF map, and follow the radio
+from a web browser on your home network.
 
 This manual covers all firmware versions unless a section says otherwise.
 
@@ -32,7 +32,7 @@ This manual covers all firmware versions unless a section says otherwise.
 - A supported radio connected by USB ([see Setup](setup/index.md))
 - A USB-C power supply for the display, 5 V / 2 A or more
 - A 2.4 GHz WiFi network with internet for the web interface, firmware updates,
-  the clock, the DX cluster and the network radio server
+  the clock, the DX cluster, the propagation map and the network radio server
 - Your activation code, emailed within 72 hours of payment
 
 ## What is included
@@ -42,6 +42,7 @@ This manual covers all firmware versions unless a section says otherwise.
 | Frequency, mode, meters, spectrum scope and waterfall | Yes | Yes |
 | Band, mode, filter and function control from the screen | Yes | Yes |
 | DX cluster and grayline map | Yes | Yes |
+| [Propagation map](using/index.md#propagation-map) (experimental) | One map after each power-on | A new map every hour |
 | Settings, on the screen and in the web interface | Yes | Yes |
 | FT8 / FT4 / CW / RTTY decoding | 2-minute preview after each power-on | Yes |
 | Web live display | 2-minute preview after each power-on | Yes |
