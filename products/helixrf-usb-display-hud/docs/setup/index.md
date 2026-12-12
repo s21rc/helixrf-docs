@@ -52,11 +52,26 @@ The USB icon at the top of the main screen turns green when the radio answers.
 
 | Setting | What it does |
 |---|---|
-| **Brand** | Icom, Yaesu or Kenwood. Filters the model list. |
+| **Brand** | Icom, Yaesu, Kenwood or Demo. Filters the model list. **Demo** is the [demo radio](#demo-radio). |
 | **Radio model** | Sets the default CI-V address and baud rate for that model. |
 | **CI-V address** | The radio's CI-V address. Use the model's default unless you changed it in the radio. |
 | **USB baud** | Serial speed: 4800 to 115200. Must match the radio's CI-V USB baud rate. |
 | **Serial format** (web only) | 8N1 or 8N2, for Yaesu and Kenwood radios. |
+
+## Demo radio
+
+From firmware 0.8.5, the HUD has a built-in demo: a tour of all screens with
+simulated signals (SSB, FT8, CW, RTTY and DX spots). It needs no radio, no WiFi
+and no licence. A new HUD starts with it.
+
+- **Try the screens yourself:** touch the screen. The tour pauses and goes on
+  60 seconds after your last touch (5 minutes in Settings).
+- **Leave the demo:** choose your **Brand** and **Radio model** in
+  **Settings → Radio** and tap **Apply**.
+- **Show it again:** choose **Demo** as the brand and tap **Apply**.
+
+While the demo runs, **DEMO** is shown on the screen, and the DX cluster
+connection and the network radio server are off.
 
 ## Radio menu settings
 
@@ -116,6 +131,7 @@ found, the CI-V link and the firmware.
 
 | Symptom | Fix |
 |---|---|
+| The screen changes by itself and shows **DEMO** | The [demo radio](#demo-radio) is selected. Choose your radio in **Settings → Radio** and tap **Apply**. |
 | USB icon red, **USB host** shows no devices | Check the cable and that the radio is on. Use the display's high-speed USB port. Try another USB cable. |
 | USB devices listed, but no radio (CI-V shows no reply) | Check **USB baud** and **CI-V address** match the radio's menu. Set **CI-V Transceive** to **ON**. |
 | Frequency shows but no spectrum scope | Set **CI-V USB Baud Rate** to 115200 (or Auto) on the radio and **USB baud** to 115200 on the HUD. |
@@ -133,4 +149,4 @@ Still stuck? Every HelixRF product includes
 [free remote support](https://helixrf.com/remote-support/). You can also use the
 [contact page](https://helixrf.com/contact/) or email
 [s21rc@helixrf.com](mailto:s21rc@helixrf.com). Tell us your Device ID, the
-firmware version (**Settings → Status**) and your radio model.
+display model and firmware version (**Settings → Info**) and your radio model.

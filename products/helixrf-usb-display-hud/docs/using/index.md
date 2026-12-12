@@ -388,7 +388,7 @@ Tap **Info** in Settings.
   <figcaption>Info screen. The Device ID is blurred in this picture.</figcaption>
 </figure>
 
-It shows the firmware version, the Device ID and licence state, the web interface
+It shows the firmware version, the display model it is made for, the Device ID and licence state, the web interface
 addresses, and the third-party software notices. Tap **Settings** to go back.
 
 ## Web interface

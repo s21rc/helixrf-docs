@@ -5,7 +5,25 @@ The latest firmware is always available from
 Install it from the web interface as described in
 [Update the firmware](../getting-started.md#5-update-the-firmware).
 
-## 0.8.4 (latest)
+## 0.8.5 (latest)
+
+- Support for a 7-inch display (Guition JC1060P470C, 1024 × 600).
+- Support for displays with ESP32-P4 chip revision v1.x. There is now one file
+  for each display and chip revision:
+  [which file?](../getting-started.md#which-file)
+- The HUD refuses a firmware file made for another display.
+- [Demo radio](../setup/index.md#demo-radio): a tour of every screen with
+  simulated signals, no radio needed. A new HUD starts with it until you choose
+  your radio.
+- Cleaner HELIXRF logo on the start screen and the Info screen.
+- The Info screen shows which display the firmware is for.
+- The network log port (TCP 2323) and its built-in key are removed.
+
+!!! note "Updating from 0.8.4 or earlier"
+    Choose the file with the same display name as the one you installed, ending
+    in `chipv3`. Older versions do not check the display model.
+
+## 0.8.4
 
 - [Set up WiFi with your phone](../getting-started.md#with-your-phone-no-typing-on-the-hud):
   **Settings → WiFi → Setup with phone** shows two QR codes. The phone joins
@@ -37,4 +55,4 @@ First release.
 - Network radio server for wfview and similar LAN-radio software, with remote
   transmit off by default.
 - Licence activation by Device ID, and a 14-day trial.
-- One firmware file for both the first USB install and updates over WiFi.
+- The same firmware file for the first USB install and updates over WiFi.

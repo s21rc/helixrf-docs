@@ -9,7 +9,7 @@ hide:
 
 The HelixRF USB Display HUD is a large touch display for your radio. It reads the
 radio over USB and shows the frequency, mode, meters and the spectrum scope with
-waterfall on a 10.1-inch screen. You can change band, mode and filter from the
+waterfall. You can change band, mode and filter from the
 screen, decode FT8, FT4, CW and RTTY, follow DX cluster spots on a list and a
 grayline world map, and follow the radio from a web browser on your home
 network.
@@ -24,10 +24,10 @@ This manual covers all firmware versions unless a section says otherwise.
 ## What you need
 
 - A compatible display, bought separately. HelixRF sells the app only. The
-  screenshots in this manual are from the Guition JC8012P4A1C, a 10.1-inch,
-  1280 × 800 touch display. The list of compatible displays and radios is in the
+  list of compatible displays and radios is in the
   [product description](https://helixrf.com/product/helixrf-external-usb-radio-display-app/)
-  and grows over time.
+  and grows over time. The app looks and works the same on every display, so
+  the screenshots in this manual apply to all of them.
 - A PC with Chrome or Edge and a USB cable, to install the app the first time
 - A supported radio connected by USB ([see Setup](setup/index.md))
 - A USB-C power supply for the display, 5 V / 2 A or more
@@ -46,6 +46,9 @@ This manual covers all firmware versions unless a section says otherwise.
 | FT8 / FT4 / CW / RTTY decoding | 2-minute preview after each power-on | Yes |
 | Web live display | 2-minute preview after each power-on | Yes |
 | Network radio server (for wfview and similar software) | No | Yes |
+
+No radio at hand? The [demo radio](setup/index.md#demo-radio) shows every screen
+with simulated signals.
 
 A 14-day trial with all features is built in. See
 [Getting started](getting-started.md#4-activate-your-licence).

@@ -6,44 +6,70 @@ your radio.
 
 ## 1. Download
 
-The app is one firmware file (`.bin`). Download it from
+The app is one firmware file (`.bin`). Download the file for your display from
 [GitHub → Helixrf/radio_hud → Releases](https://github.com/Helixrf/radio_hud/releases/latest):
-open the latest release and, under **Assets**, click
-`helixrf-hud-v<version>-JC8012P4A1C.bin` (for example
-`helixrf-hud-v0.8.3-JC8012P4A1C.bin`).
+open the latest release and look under **Assets**.
 
 [Download the latest firmware](https://github.com/Helixrf/radio_hud/releases/latest){ .md-button .md-button--primary }
 
-The same file is used for the first install over USB and for every later
-update over WiFi. `JC8012P4A1C` is the display it is made for. To check the
-download, see [Firmware → Files](firmware/index.md#files).
+### Which file?
+
+There is one file for each display model and chip revision. The name tells you
+which is which:
+
+`helixrf-hud-v<version>-<display>-<chip>.bin`
+
+| Part of the name | Choose |
+|---|---|
+| `<display>` | The model number of your display, as in the list of compatible displays in the [product description](https://helixrf.com/product/helixrf-external-usb-radio-display-app/). |
+| `<chip>` | `chipv1` for an ESP32-P4 chip of silicon revision v1.x, `chipv3` for revision v3.1 or later. |
+
+The same display model can be sold with either chip revision. To find yours,
+connect the display to your PC with a USB cable, open the
+[HelixRF web flasher](https://helixrf.com/tools/esp-flasher/) in Chrome or Edge
+and click **Connect**. The flasher shows the **Silicon revision**.
+
+!!! warning "Use the file for your display and chip"
+    The app does not start from a file for the other chip revision, and the
+    screen does not work with a file for another display. If that happens,
+    install the right file over USB.
+
+The same file is used for the first install over USB and for updates over WiFi.
+To check the download, see [Firmware → Files](firmware/index.md#files).
 
 ## 2. Install
 
-The display must have an ESP32-P4 chip of silicon revision 3 (v3.1 or later).
-Check your display's documentation if you are not sure.
-
-Use the [HelixRF web flasher](https://helixrf.com/tools/esp-flasher/), or any
-flashing tool from Espressif that supports ESP32-P4 silicon revision 3.
+Use the [HelixRF web flasher](https://helixrf.com/tools/esp-flasher/). Espressif's
+own flashing tools work too, if they support the ESP32-P4 and its
+[chip revision](#which-file).
 
 1. Connect the display to your PC with a USB cable. Any USB port on the display
    works for this first install.
-2. Open the flashing tool in **Chrome** or **Edge**. Other browsers cannot
+2. Open the web flasher in **Chrome** or **Edge**. Other browsers cannot
    reach a serial port.
 3. Click **Connect**. When the browser asks, pick the display's serial port and
    allow access.
-4. If the tool asks for the chip, select **ESP32-P4**.
-5. Set the flash address to **0x0** and choose the `.bin` file you downloaded.
-6. Click **Program** and wait until the tool reports it is done.
+4. Check that **Silicon revision** matches your file: v1.x for `chipv1`, v3.1 or
+   later for `chipv3`.
+5. Choose the `.bin` file you downloaded and set the flash address to **0x0**.
+6. Confirm that the file is for this display, click **Flash firmware** and wait
+   until the flasher reports it is done.
 7. Unplug the USB cable and power the display again. The HelixRF logo appears,
    then the main screen.
+
+A new HUD starts with the [demo radio](setup/index.md#demo-radio): a tour of all
+screens with simulated signals. It runs until you choose your own radio. Touch
+the screen to pause the tour while you set up the HUD.
 
 ??? note "Command-line install with esptool"
     With Espressif's esptool:
 
     ```
-    esptool.py --chip esp32p4 write_flash 0x0 helixrf-hud-v0.8.3-JC8012P4A1C.bin
+    esptool.py --chip esp32p4 write_flash 0x0 helixrf-hud-v<version>-<display>-<chip>.bin
     ```
+
+    `esptool.py chip_id` shows the chip revision, for example
+    `ESP32-P4 (revision v1.3)`.
 
     Add `-p COMx` (Windows) or `-p /dev/ttyUSBx` (Linux) if more than one serial
     port is connected.
@@ -178,9 +204,11 @@ network radio server is off.
   <figcaption>Firmware page in the web interface.</figcaption>
 </figure>
 
-1. Download the newest `helixrf-hud-v<version>-JC8012P4A1C.bin` from
-   [GitHub Releases](https://github.com/Helixrf/radio_hud/releases/latest).
-   It is the same kind of file as for the first install.
+1. Download the newest file for your display and chip revision from
+   [GitHub Releases](https://github.com/Helixrf/radio_hud/releases/latest). Its
+   name ends in the same `<display>-<chip>` as the file you installed
+   ([which file?](#which-file)). **Settings → Info** on the HUD shows the display
+   model (from 0.8.5).
 2. Open the web interface and click **Firmware**
    (**http://helixrf-hud.local/update**). **Running** shows the version now
    installed.
@@ -191,6 +219,10 @@ network radio server is off.
 Settings and your licence are kept. The new firmware must run for 90 seconds
 without problems before the HUD keeps it. If it fails, the HUD goes back to the
 previous version by itself.
+
+A file for another display or chip revision is refused, and the message tells
+you what is wrong. Versions before 0.8.5 do not check the display model, so
+choose the file with care when you update from one of those.
 
 If you set a [web interface PIN](using/index.md#station), the browser asks for
 it first.
