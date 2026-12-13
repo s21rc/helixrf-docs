@@ -12,7 +12,7 @@ theme:
   custom_dir: ../../overrides
   font: false            # fonts are self-hosted in overrides/assets/fonts
   logo: assets/images/logo-dark-bg.png
-  favicon: assets/images/favicon-96.png
+  favicon: assets/images/favicon-x-96.png
   features:
     # One sidebar index for the whole manual (no top tabs).
     - navigation.top
