@@ -175,13 +175,17 @@ WiFi.
 ### CW
 
 <figure markdown>
-  ![CW decode screen with tone, speed and signal-to-noise status, NEURAL and AUTO buttons and the audio waterfall](../assets/images/decode-cw.webp){ loading=lazy }
-  <figcaption>CW decoding (top of the screen).</figcaption>
+  ![CW decode screen with tone, speed and signal-to-noise status, NEURAL and AUTO buttons, live text, the audio waterfall and a list of decoded lines](../assets/images/decode-cw.webp){ loading=lazy }
+  <figcaption>CW decoding on a busy contest band.</figcaption>
 </figure>
 
 The status line shows the tone frequency, the speed in WPM, the signal-to-noise
 ratio and the audio level. The decoder follows the strongest signal near the
 radio's CW pitch.
+
+Text appears above the waterfall as it is received. Each finished line moves to
+the list, newest at the top, with its time (UTC), signal-to-noise ratio (dB),
+speed (WPM) and tone (Hz).
 
 - **Tap the waterfall** on a signal to lock the decoder to that tone.
 - Tap **AUTO** to unlock it again.
