@@ -149,6 +149,7 @@ found, the CI-V link and the firmware.
 | Touch does not react at all | Remove all power from the display, including the radio's USB cable, for 30 seconds. Then connect it again. |
 | No **PROPAGATION** button | The map is switched off in **Settings → Propagation**, or the firmware is older than 0.8.6. |
 | The propagation map is old or missing | The HUD needs WiFi with internet. **Settings → Propagation** shows the state on the **Updates** line. Without a licence or the trial, the map is loaded once after each power-on. |
+| One tap types the same key several times | On the Guition JC1060P470C_I_W, this is fixed in the 0.8.7 file of 14 December 2026. Download the [latest file](https://github.com/Helixrf/radio_hud/releases/latest) again and install it. |
 | Touch is offset | Run **Calibrate touch** in **Settings → Display**. See [Using the app](../using/index.md#display). |
 | wfview cannot log in | Check the username and password in **Settings → Radio**, that **Server on** is set, and that the HUD has a licence or a running trial. |
 

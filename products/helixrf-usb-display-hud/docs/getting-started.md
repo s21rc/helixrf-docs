@@ -21,8 +21,25 @@ which is which:
 
 | Part of the name | Choose |
 |---|---|
-| `<display>` | The model number of your display, as in the list of compatible displays in the [product description](https://helixrf.com/product/helixrf-external-usb-radio-display-app/). |
+| `<display>` | The name for your display from the table below. |
 | `<chip>` | `chipv1` for an ESP32-P4 chip of silicon revision v1.x, `chipv3` for revision v3.1 or later. |
+
+| Your display | `<display>` in the file name |
+|---|---|
+| Guition JC8012P4A1C, 10.1-inch | `JC8012P4A1C` |
+| Guition JC1060P470C_I_W_Y, 7-inch | `JC1060P470C` |
+| Guition JC1060P470C_I_W (no **Y** at the end), 7-inch | `JC1060P470C_I_W` (from 0.8.7) |
+| Waveshare ESP32-P4-WIFI6-Touch-LCD-7B, 7-inch | `WS-LCD-7B` (from 0.8.7) |
+
+!!! warning "Two Guition displays with almost the same name"
+    The JC1060P470C_I_W_Y and the JC1060P470C_I_W are different inside and need
+    different files. Check the full model number before you download. With the
+    wrong file the screen may stay dark; install the right file over USB to fix
+    it.
+
+!!! note "Waveshare display: the picture is turned by 180°"
+    The app is made for mounting this display upside down. There is no setting
+    to turn the picture yet.
 
 The same display model can be sold with either chip revision. To find yours,
 connect the display to your PC with a USB cable, open the

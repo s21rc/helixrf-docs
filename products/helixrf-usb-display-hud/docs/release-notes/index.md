@@ -5,7 +5,27 @@ The latest firmware is always available from
 Install it from the web interface as described in
 [Update the firmware](../getting-started.md#5-update-the-firmware).
 
-## 0.8.6 (latest)
+## 0.8.7 (latest)
+
+- Support for two more 7-inch displays (1024 × 600): Guition JC1060P470C_I_W and
+  Waveshare ESP32-P4-WIFI6-Touch-LCD-7B. The Guition is not the same as the
+  JC1060P470C_I_W_Y, which was supported before:
+  [which file?](../getting-started.md#which-file)
+- Web interface: a browser that stopped reading the live view, for example on a
+  sleeping phone, could block all web pages for a minute or more. Fixed.
+- IC-7300: the power meter scale is corrected (10 W was shown as 15 W).
+- IC-9700: the HUD picks the radio's CI-V port when both of its USB ports are
+  seen, shows DV and DD mode, and uses this radio's power and current scales. It
+  no longer sends a tuner command the radio does not have.
+
+The `chipv3` files for the two new displays have not been tried on a display yet.
+
+!!! note "JC1060P470C_I_W: files replaced on 14 December 2026"
+    With the first 0.8.7 files for this display, one tap could type the same key
+    several times. If that happens on yours, download the file again and install
+    it. The version number is still 0.8.7.
+
+## 0.8.6
 
 - [Propagation map](../using/index.md#propagation-map) (experimental): a world
   map of the MUF in the HamClock colours, updated every hour, with the solar
