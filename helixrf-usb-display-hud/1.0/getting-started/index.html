@@ -967,7 +967,7 @@ which is which:</p>
 <tbody>
 <tr>
 <td><code>&lt;display&gt;</code></td>
-<td>The model number of your display, as in the list of compatible displays in the <a href="https://helixrf.com/product/helixrf-external-usb-radio-display-app/">product description</a>.</td>
+<td>The name for your display from the table below.</td>
 </tr>
 <tr>
 <td><code>&lt;chip&gt;</code></td>
@@ -975,6 +975,44 @@ which is which:</p>
 </tr>
 </tbody>
 </table>
+<table>
+<thead>
+<tr>
+<th>Your display</th>
+<th><code>&lt;display&gt;</code> in the file name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guition JC8012P4A1C, 10.1-inch</td>
+<td><code>JC8012P4A1C</code></td>
+</tr>
+<tr>
+<td>Guition JC1060P470C_I_W_Y, 7-inch</td>
+<td><code>JC1060P470C</code></td>
+</tr>
+<tr>
+<td>Guition JC1060P470C_I_W (no <strong>Y</strong> at the end), 7-inch</td>
+<td><code>JC1060P470C_I_W</code> (from 0.8.7)</td>
+</tr>
+<tr>
+<td>Waveshare ESP32-P4-WIFI6-Touch-LCD-7B, 7-inch</td>
+<td><code>WS-LCD-7B</code> (from 0.8.7)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Two Guition displays with almost the same name</p>
+<p>The JC1060P470C_I_W_Y and the JC1060P470C_I_W are different inside and need
+different files. Check the full model number before you download. With the
+wrong file the screen may stay dark; install the right file over USB to fix
+it.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Waveshare display: the picture is turned by 180°</p>
+<p>The app is made for mounting this display upside down. There is no setting
+to turn the picture yet.</p>
+</div>
 <p>The same display model can be sold with either chip revision. To find yours,
 connect the display to your PC with a USB cable, open the
 <a href="https://helixrf.com/tools/esp-flasher/">HelixRF web flasher</a> in Chrome or Edge
