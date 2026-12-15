@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 950" width="1400" height="950" font-family="Consolas, 'Courier New', monospace" fill="#111">
+  <defs>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7">
+      <circle cx="5" cy="5" r="4" fill="#111"/>
+    </marker>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e8edf3" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Sheet + border -->
+  <rect width="1400" height="950" fill="#ffffff"/>
+  <rect x="20" y="20" width="1360" height="910" fill="url(#grid)"/>
+  <rect x="20" y="20" width="1360" height="910" fill="none" stroke="#111" stroke-width="3"/>
+  <rect x="30" y="30" width="1340" height="890" fill="none" stroke="#111" stroke-width="1"/>
+
+  <text x="50" y="68" font-size="22" font-weight="700">WIRING DIAGRAM — HF RADIO STATION / RASPBERRY PI 4B</text>
+  <text x="50" y="90" font-size="13" fill="#444">Block-level interconnect. Wire IDs (W1…W5) match the wire list.</text>
+
+  <!-- ===================== WIRES ===================== -->
+  <g fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round">
+    <!-- W1 Radio -> Pi USB2 -->
+    <path d="M 340 260 H 450 V 340 H 560" marker-start="url(#dot)" marker-end="url(#dot)"/>
+    <!-- W2 Mouse -> Pi USB3 -->
+    <path d="M 340 440 H 560" marker-start="url(#dot)" marker-end="url(#dot)"/>
+    <!-- W3 Pi ETH -> Switch -->
+    <path d="M 560 520 H 470 V 660 H 340" marker-start="url(#dot)" marker-end="url(#dot)"/>
+    <!-- W4 Pi HDMI -> Display -->
+    <path d="M 840 420 H 1060" marker-start="url(#dot)" marker-end="url(#dot)"/>
+    <!-- W5 PSU -> Pi USB-C -->
+    <path d="M 700 680 V 560" marker-start="url(#dot)" marker-end="url(#dot)"/>
+  </g>
+  <!-- Wireless link (no cable) -->
+  <path d="M 700 250 V 172" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="9 6"/>
+
+  <!-- Wire labels -->
+  <g font-size="12">
+    <rect x="356" y="232" width="34" height="18" fill="#fff" stroke="#111"/><text x="373" y="245" text-anchor="middle" font-weight="700">W1</text>
+    <text x="356" y="284">USB 2.0  A↔B</text>
+    <text x="356" y="300" fill="#444">CAT + audio</text>
+
+    <rect x="360" y="412" width="34" height="18" fill="#fff" stroke="#111"/><text x="377" y="425" text-anchor="middle" font-weight="700">W2</text>
+    <text x="400" y="426">USB-A (HID)</text>
+
+    <rect x="356" y="632" width="34" height="18" fill="#fff" stroke="#111"/><text x="373" y="645" text-anchor="middle" font-weight="700">W3</text>
+    <text x="356" y="684">Cat5e/6  RJ45↔RJ45</text>
+
+    <rect x="900" y="392" width="34" height="18" fill="#fff" stroke="#111"/><text x="917" y="405" text-anchor="middle" font-weight="700">W4</text>
+    <text x="940" y="406">micro-HDMI→HDMI</text>
+
+    <rect x="710" y="612" width="34" height="18" fill="#fff" stroke="#111"/><text x="727" y="625" text-anchor="middle" font-weight="700">W5</text>
+    <text x="750" y="626">USB-C 5V 3A</text>
+
+    <text x="712" y="212">Wi‑Fi 2.4/5 GHz</text>
+    <text x="712" y="228" fill="#444">(wireless, no cable)</text>
+  </g>
+
+  <!-- ===================== CLOUD ===================== -->
+  <path d="M 610 170 a 30 30 0 0 1 8 -58 a 42 42 0 0 1 78 -12 a 34 34 0 0 1 60 22 a 25 25 0 0 1 -4 48 Z" fill="#fff" stroke="#111" stroke-width="2.5"/>
+  <text x="688" y="140" font-size="14" font-weight="700" text-anchor="middle">INTERNET / CLOUD</text>
+  <text x="688" y="158" font-size="11" text-anchor="middle" fill="#444">remote services</text>
+
+  <!-- ===================== RASPBERRY PI ===================== -->
+  <rect x="560" y="300" width="280" height="260" fill="#fff" stroke="#111" stroke-width="3"/>
+  <text x="700" y="378" font-size="18" font-weight="700" text-anchor="middle">RASPBERRY PI 4B</text>
+  <text x="700" y="397" font-size="12" text-anchor="middle" fill="#444">U1 · single-board computer</text>
+  <!-- antenna symbol on top -->
+  <line x1="700" y1="300" x2="700" y2="262" stroke="#111" stroke-width="2"/>
+  <path d="M 686 250 L 700 264 L 714 250 Z" fill="none" stroke="#111" stroke-width="2"/>
+  <!-- port boxes -->
+  <g font-size="11">
+    <rect x="560" y="328" width="78" height="24" fill="#f2f2f2" stroke="#111"/><text x="566" y="344">J1 USB2.0</text>
+    <rect x="560" y="428" width="78" height="24" fill="#f2f2f2" stroke="#111"/><text x="566" y="444">J2 USB3.0</text>
+    <rect x="560" y="508" width="78" height="24" fill="#f2f2f2" stroke="#111"/><text x="566" y="524">J3 ETH</text>
+    <rect x="752" y="408" width="88" height="24" fill="#f2f2f2" stroke="#111"/><text x="758" y="424">J4 µHDMI0</text>
+    <rect x="660" y="536" width="80" height="24" fill="#f2f2f2" stroke="#111"/><text x="666" y="552">J5 USB-C</text>
+    <rect x="660" y="300" width="80" height="24" fill="#f2f2f2" stroke="#111"/><text x="670" y="316">ANT Wi‑Fi</text>
+  </g>
+
+  <!-- ===================== HF RADIO ===================== -->
+  <rect x="120" y="200" width="220" height="120" fill="#fff" stroke="#111" stroke-width="3"/>
+  <text x="200" y="250" font-size="16" font-weight="700" text-anchor="middle">HF TRANSCEIVER</text>
+  <text x="200" y="270" font-size="12" text-anchor="middle" fill="#444">A1 · radio</text>
+  <rect x="270" y="248" width="70" height="24" fill="#f2f2f2" stroke="#111"/><text x="276" y="264" font-size="11">USB-B</text>
+  <!-- antenna -->
+  <line x1="160" y1="200" x2="160" y2="150" stroke="#111" stroke-width="2"/>
+  <path d="M 144 136 L 160 152 L 176 136 Z" fill="none" stroke="#111" stroke-width="2"/>
+  <text x="184" y="150" font-size="11" fill="#444">HF antenna (coax)</text>
+
+  <!-- ===================== MOUSE ===================== -->
+  <rect x="120" y="400" width="220" height="80" fill="#fff" stroke="#111" stroke-width="3"/>
+  <text x="200" y="438" font-size="16" font-weight="700" text-anchor="middle">MOUSE</text>
+  <text x="200" y="458" font-size="12" text-anchor="middle" fill="#444">A2 · USB HID</text>
+  <rect x="270" y="428" width="70" height="24" fill="#f2f2f2" stroke="#111"/><text x="276" y="444" font-size="11">USB-A</text>
+
+  <!-- ===================== LAN SWITCH ===================== -->
+  <rect x="120" y="610" width="220" height="100" fill="#fff" stroke="#111" stroke-width="3"/>
+  <text x="200" y="648" font-size="16" font-weight="700" text-anchor="middle">LAN SWITCH</text>
+  <text x="200" y="668" font-size="12" text-anchor="middle" fill="#444">A3 · local network</text>
+  <text x="200" y="686" font-size="11" text-anchor="middle" fill="#444">/ router</text>
+  <rect x="270" y="648" width="70" height="24" fill="#f2f2f2" stroke="#111"/><text x="276" y="664" font-size="11">RJ45</text>
+
+  <!-- ===================== DISPLAY ===================== -->
+  <rect x="1060" y="360" width="240" height="120" fill="#fff" stroke="#111" stroke-width="3"/>
+  <text x="1190" y="412" font-size="16" font-weight="700" text-anchor="middle">DESKTOP</text>
+  <text x="1190" y="432" font-size="16" font-weight="700" text-anchor="middle">DISPLAY</text>
+  <text x="1190" y="452" font-size="12" text-anchor="middle" fill="#444">A4 · monitor</text>
+  <rect x="1060" y="408" width="70" height="24" fill="#f2f2f2" stroke="#111"/><text x="1066" y="424" font-size="11">HDMI</text>
+
+  <!-- ===================== PSU ===================== -->
+  <rect x="600" y="680" width="200" height="70" fill="#fff" stroke="#111" stroke-width="3"/>
+  <text x="700" y="712" font-size="16" font-weight="700" text-anchor="middle">POWER SUPPLY</text>
+  <text x="700" y="732" font-size="12" text-anchor="middle" fill="#444">PS1 · 5V DC 3A</text>
+
+  <!-- ===================== WIRE LIST ===================== -->
+  <g transform="translate(880,560)" font-size="12">
+    <text x="0" y="-10" font-size="14" font-weight="700">WIRE LIST</text>
+    <rect x="0" y="0" width="470" height="176" fill="#fff" stroke="#111" stroke-width="2"/>
+    <rect x="0" y="0" width="470" height="26" fill="#111"/>
+    <g fill="#fff" font-weight="700">
+      <text x="10" y="18">ID</text><text x="50" y="18">FROM</text><text x="160" y="18">TO</text><text x="270" y="18">CABLE / SIGNAL</text>
+    </g>
+    <g stroke="#111" stroke-width="1">
+      <line x1="0" y1="56" x2="470" y2="56"/><line x1="0" y1="86" x2="470" y2="86"/>
+      <line x1="0" y1="116" x2="470" y2="116"/><line x1="0" y1="146" x2="470" y2="146"/>
+      <line x1="40" y1="0" x2="40" y2="176"/><line x1="150" y1="0" x2="150" y2="176"/><line x1="260" y1="0" x2="260" y2="176"/>
+    </g>
+    <text x="10" y="46" font-weight="700">W1</text><text x="50" y="46">A1 USB-B</text><text x="160" y="46">U1 J1 USB2</text><text x="270" y="46">USB A↔B · CAT+audio</text>
+    <text x="10" y="76" font-weight="700">W2</text><text x="50" y="76">A2 USB-A</text><text x="160" y="76">U1 J2 USB3</text><text x="270" y="76">USB · mouse HID</text>
+    <text x="10" y="106" font-weight="700">W3</text><text x="50" y="106">U1 J3 ETH</text><text x="160" y="106">A3 RJ45</text><text x="270" y="106">Cat5e/6 · LAN</text>
+    <text x="10" y="136" font-weight="700">W4</text><text x="50" y="136">U1 J4 µHDMI</text><text x="160" y="136">A4 HDMI</text><text x="270" y="136">µHDMI→HDMI · video</text>
+    <text x="10" y="166" font-weight="700">W5</text><text x="50" y="166">PS1 5V</text><text x="160" y="166">U1 J5 USB-C</text><text x="270" y="166">USB-C · 5V 3A power</text>
+  </g>
+
+  <!-- ===================== LEGEND ===================== -->
+  <g transform="translate(50,790)" font-size="12">
+    <text x="0" y="0" font-size="14" font-weight="700">LEGEND</text>
+    <line x1="0" y1="22" x2="50" y2="22" stroke="#111" stroke-width="2.5"/>
+    <circle cx="0" cy="22" r="3.5"/><circle cx="50" cy="22" r="3.5"/>
+    <text x="62" y="26">Cable, dots = connector ends</text>
+    <line x1="0" y1="46" x2="50" y2="46" stroke="#111" stroke-width="2" stroke-dasharray="9 6"/>
+    <text x="62" y="50">Wireless link</text>
+    <path d="M 14 62 L 25 73 L 36 62 Z" fill="none" stroke="#111" stroke-width="2"/><line x1="25" y1="73" x2="25" y2="84" stroke="#111" stroke-width="2"/>
+    <text x="62" y="78">Antenna</text>
+    <rect x="0" y="92" width="50" height="18" fill="#f2f2f2" stroke="#111"/>
+    <text x="62" y="106">Port / connector (J = Pi port)</text>
+  </g>
+
+  <!-- ===================== TITLE BLOCK ===================== -->
+  <g transform="translate(880,760)" font-size="12">
+    <rect x="0" y="0" width="470" height="150" fill="#fff" stroke="#111" stroke-width="2"/>
+    <line x1="0" y1="50" x2="470" y2="50" stroke="#111"/>
+    <line x1="0" y1="100" x2="470" y2="100" stroke="#111"/>
+    <line x1="235" y1="50" x2="235" y2="150" stroke="#111"/>
+    <text x="10" y="18" fill="#555">TITLE</text>
+    <text x="10" y="40" font-size="15" font-weight="700">HF Radio + Raspberry Pi 4B Interconnect</text>
+    <text x="10" y="66" fill="#555">DRAWING NO.</text><text x="10" y="88" font-weight="700">RPI-HF-001</text>
+    <text x="245" y="66" fill="#555">REV</text><text x="245" y="88" font-weight="700">A</text>
+    <text x="10" y="116" fill="#555">DATE</text><text x="10" y="138" font-weight="700">2026-12-15</text>
+    <text x="245" y="116" fill="#555">SCALE</text><text x="245" y="138" font-weight="700">NTS</text>
+  </g>
+</svg>
