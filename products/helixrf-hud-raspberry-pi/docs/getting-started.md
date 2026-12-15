@@ -43,7 +43,10 @@ macOS or Linux.
 
 ## 3. Connect and power up
 
-<!-- TODO: photo of a Raspberry Pi 4 with the cables marked -->
+<figure markdown>
+  ![Wiring diagram: the radio's USB-B port to a USB 2.0 port of the Raspberry Pi 4B, the mouse to a USB 3.0 port, a network cable from the Ethernet socket to the router, the monitor on the micro-HDMI 0 port, and the USB-C power supply; WiFi as the wireless alternative to the cable](assets/images/wiring-diagram.svg){ loading=lazy }
+  <figcaption>How everything connects. The network cable (W3) is optional when you use WiFi.</figcaption>
+</figure>
 
 1. Put the microSD card in the Raspberry Pi.
 2. Connect the monitor to the **HDMI 0** port, the micro-HDMI port next to the
