@@ -4,9 +4,10 @@ New versions are on
 [GitHub → Helixrf/radio_hud_pi → Releases](https://github.com/Helixrf/radio_hud_pi/releases/latest). Install them from the web
 interface as described in [Updates](../firmware/index.md).
 
-## First release
+## 0.8.8 (latest)
 
-<!-- TODO: version number and date of the first public release. -->
+First release, 15 December 2026. Based on Raspberry Pi OS Lite (trixie, 64-bit)
+of 15 December 2026.
 
 - The HelixRF HUD on a Raspberry Pi 4 or 5 with an HDMI monitor or TV and a
   mouse: the same screens as the HelixRF USB Display HUD, with screen layouts for

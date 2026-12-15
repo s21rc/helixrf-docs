@@ -17,10 +17,6 @@ need a licence ([step 5](#5-activate-your-licence)).
 
 [Download the latest image](https://github.com/Helixrf/radio_hud_pi/releases/latest){ .md-button .md-button--primary }
 
-!!! note "First release coming soon"
-    The first image is being prepared. Until it is published, the Releases
-    page is empty.
-
 ## 2. Write the SD card
 
 Use **Raspberry Pi Imager**, free from
