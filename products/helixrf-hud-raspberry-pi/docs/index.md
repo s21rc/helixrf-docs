@@ -27,7 +27,8 @@ command line.
 ## What you need
 
 - A **Raspberry Pi 4** (2 GB or more) or a **Raspberry Pi 5**, bought
-  separately. HelixRF sells the software only.
+  separately. HelixRF sells the software only. The list of compatible radios
+  is in the [product description](https://helixrf.com/product/helixrf-hud-raspberry-pi/).
 - The official Raspberry Pi power supply for your model
 - A **microSD card**, 16 GB or more, and a card reader for your PC
 - An **HDMI monitor or TV** and a micro-HDMI to HDMI cable. Any size works; the
@@ -85,5 +86,5 @@ A 14-day trial with all features is built in. See
 
 Need a hand? Every HelixRF product includes
 [free remote support](https://helixrf.com/remote-support/).
-[HelixRF shop](https://helixrf.com/shop/) ·
+[Buy a licence](https://helixrf.com/product/helixrf-hud-raspberry-pi/) ·
 [Download the image](https://github.com/Helixrf/radio_hud_pi/releases/latest).

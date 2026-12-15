@@ -3,10 +3,8 @@
 ## Supported radios
 
 The HUD talks to Icom radios over CI-V on the radio's USB port. The list of
-supported radios is in the [product description](https://helixrf.com/shop/);
+supported radios is in the [product description](https://helixrf.com/product/helixrf-hud-raspberry-pi/);
 radios are added gradually.
-
-<!-- TODO: link to the Raspberry Pi product page once it exists in the shop. -->
 
 Choose the brand and model in **Settings → Radio**; the HUD then fills in the
 default CI-V address and baud rate for that model. The model list in the app:
