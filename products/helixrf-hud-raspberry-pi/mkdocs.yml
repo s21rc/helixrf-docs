@@ -1,0 +1,85 @@
+site_name: HelixRF HUD for Raspberry Pi
+site_description: Setup, connection, licence, updates and use of the HelixRF HUD on your own Raspberry Pi with an HDMI monitor.
+site_url: https://docs.helixrf.com/helixrf-hud-raspberry-pi/
+# Header link: the image and update downloads.
+repo_url: https://github.com/Helixrf/radio_hud_pi
+repo_name: Downloads
+edit_uri: ""
+docs_dir: docs
+copyright: "© HELIXRF LLC · <a href=\"https://helixrf.com/privacy-policy/\">Privacy</a> · <a href=\"https://helixrf.com/legal-notice/\">Legal notice</a>"
+
+theme:
+  name: material
+  # Shared HelixRF styling, fonts and logos for every product site.
+  custom_dir: ../../overrides
+  font: false            # fonts are self-hosted in overrides/assets/fonts
+  logo: assets/images/logo-dark-bg.png
+  favicon: assets/images/favicon-x-96.png
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.tabs.link
+    - content.code.copy
+  palette:
+    # Dark lab-instrument palette first (default), like helixrf.com
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-sunny, name: Light mode }
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-night, name: Dark mode }
+
+extra:
+  # Share the palette toggle (and other saved settings) across all products,
+  # versions and the landing page, which reads "/.__palette".
+  scope: /
+  version:
+    provider: mike
+  homepage: https://helixrf.com
+  generator: false
+  social:
+    - icon: material/storefront-outline
+      link: https://helixrf.com/shop/
+      name: HelixRF shop
+    - icon: material/headset
+      link: https://helixrf.com/remote-support/
+      name: Free remote support
+
+extra_css:
+  - assets/stylesheets/helixrf.css
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: { permalink: true }
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed: { alternate_style: true }
+  - pymdownx.snippets: { base_path: [shared], check_paths: true }
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Setup: setup/index.md
+  - Using the HUD: using/index.md
+  - Updates:
+      - firmware/index.md
+      - Release notes: release-notes/index.md
+# build/index.md is deliberately not in the menu: it is the "Build guide" target of
+# the helixrf.com product page (the theme links build/, setup/ and firmware/) and
+# points to Getting started.
+not_in_nav: |
+  /build/index.md
