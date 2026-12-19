@@ -72,7 +72,7 @@ and no licence. A new HUD starts with it.
 - **Show it again:** choose **Demo** as the brand and tap **Apply**.
 
 <figure markdown>
-  ![Main screen running the demo radio: simulated SSB signals on 20 m and an orange DEMO label at the bottom left](../assets/images/demo-radio.webp){ loading=lazy }
+  ![Main screen running the demo radio: simulated SSB signals on 20 m and an orange DEMO label above the scope](../assets/images/demo-radio.webp){ loading=lazy }
   <figcaption>The demo radio. All signals are simulated.</figcaption>
 </figure>
 
@@ -89,6 +89,29 @@ On the IC-7300, open **MENU → SET → Connectors** and set:
 | **CI-V → CI-V Transceive** | **ON** | The radio reports changes made on its front panel. |
 | **USB SEND / USB Keying** | **OFF** | Transmit from the network goes over CI-V. |
 | **MOD Input → DATA MOD** | **USB** | Transmit audio from the network in the -D modes. Only needed for the network radio server. |
+
+## Network cable (LAN)
+
+Only for the 7-inch Guition JC1060P470C_I_W_Y, from firmware 0.8.8. Its network
+socket works next to WiFi; both can be connected at the same time. Plug a cable
+from the socket to your router. The HUD gets an address from the router by itself.
+
+<figure markdown>
+  ![Settings LAN tab with the IPv4 address choice, IP address, subnet mask, gateway and DNS server fields and a Save button](../assets/images/settings-lan.webp){ loading=lazy }
+  <figcaption>Settings → LAN, here without a cable.</figcaption>
+</figure>
+
+| Setting | What it does |
+|---|---|
+| **IPv4 address** | **Automatic (DHCP)**: the router gives the address (normal). **Manual**: you type the address yourself. |
+| **IP address**, **Subnet mask**, **Gateway (router)**, **DNS server** | Only for **Manual**. With **Automatic**, they show what the router gave. |
+
+Tap **Save** to use the setting. The same settings are on the web
+[Settings](../using/index.md#settings_1) page.
+
+Over the cable, the HUD answers at **http://helixrf-hudlan.local/**, and over
+WiFi at **http://helixrf-hud.local/**. With both connected, use the cable name
+for wfview: a cable carries the radio's audio more evenly than WiFi.
 
 ## Network radio server (wfview)
 

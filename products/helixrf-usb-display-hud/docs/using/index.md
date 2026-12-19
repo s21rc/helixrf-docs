@@ -56,7 +56,22 @@ left is the radio's scope mode. The white line marks the operating frequency.
 
 **Tap the spectrum or the waterfall to tune there** (in 100 Hz steps).
 
-The buttons under the waterfall open the other screens: **PROPAGATION** the
+### Tuning buttons
+
+The buttons at the bottom left work like the radio's tuning knob (from 0.8.8).
+
+| Button | What it does |
+|---|---|
+| **‹** / **›** | Tap: one step down or up. Touch and hold: keeps tuning, and speeds up the longer you hold. |
+| Step (for example **10 Hz**) | Tap to change the step: 10 Hz → 100 Hz → 1 kHz → 5 kHz. The HUD remembers it. |
+
+If the frequency is between two steps, the first tap goes to the next full step:
+with 1 kHz, 14.074.370 becomes 14.075.000. The buttons do nothing while the radio
+transmits.
+
+### Other screens
+
+The other buttons under the waterfall open the other screens: **PROPAGATION** the
 [propagation map](#propagation-map), **MAP** the
 [grayline map](#grayline-map), **CLUSTER** the [DX cluster](#dx-cluster),
 **DECODE** the [decode screen](#decode-screen) and **SETTINGS**
@@ -351,6 +366,7 @@ are saved in the HUD and kept after power-off.
 | Tab | Use it to |
 |---|---|
 | **WiFi** | Connect to your WiFi, by typing on the HUD or with **Setup with phone**, and **Forget network**. See [Getting started](../getting-started.md#3-connect-to-wifi). |
+| **LAN** | Network cable settings, on the Guition JC1060P470C_I_W_Y only (from 0.8.8). Grey on the other displays. See [Setup](../setup/index.md#network-cable-lan). |
 | **Station** | Set your own call sign, your grid square, the web interface PIN and install statistics. |
 | **Radio** | Choose the radio and set up the network radio server. See [Setup](../setup/index.md). |
 | **Display** | Backlight, scope colours, meter face, touch calibration. |

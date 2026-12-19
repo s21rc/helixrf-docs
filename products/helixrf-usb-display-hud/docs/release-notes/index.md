@@ -5,7 +5,24 @@ The latest firmware is always available from
 Install it from the web interface as described in
 [Update the firmware](../getting-started.md#5-update-the-firmware).
 
-## 0.8.7 (latest)
+## 0.8.8 (latest)
+
+- [Tuning buttons](../using/index.md#tuning-buttons) at the bottom left of the
+  main screen: tap for one step, hold to tune faster. Step 10 Hz, 100 Hz, 1 kHz
+  or 5 kHz.
+- The frequency is shown down to 1 Hz (14.074.000) on the HUD and in the web
+  interface.
+- Guition JC1060P470C_I_W_Y: the
+  [network socket](../setup/index.md#network-cable-lan) can be used, next to WiFi
+  or instead of it. New tab **Settings → LAN**. It has not been tried with a cable
+  yet: please report problems.
+- A firmware upload while the start picture was showing could restart the HUD.
+  Fixed.
+
+The `chipv3` files for the JC1060P470C_I_W and the Waveshare display have not been
+tried on a display yet.
+
+## 0.8.7
 
 - Support for two more 7-inch displays (1024 × 600): Guition JC1060P470C_I_W and
   Waveshare ESP32-P4-WIFI6-Touch-LCD-7B. The Guition is not the same as the
