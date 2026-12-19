@@ -531,6 +531,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#network-cable-lan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network cable (LAN)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#network-radio-server-wfview" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -790,6 +801,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#network-cable-lan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network cable (LAN)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#network-radio-server-wfview" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -997,7 +1019,7 @@ and no licence. A new HUD starts with it.</p>
 <li><strong>Show it again:</strong> choose <strong>Demo</strong> as the brand and tap <strong>Apply</strong>.</li>
 </ul>
 <figure>
-<p><img alt="Main screen running the demo radio: simulated SSB signals on 20 m and an orange DEMO label at the bottom left" loading="lazy" src="../assets/images/demo-radio.webp" />
+<p><img alt="Main screen running the demo radio: simulated SSB signals on 20 m and an orange DEMO label above the scope" loading="lazy" src="../assets/images/demo-radio.webp" />
   </p>
 <figcaption>The demo radio. All signals are simulated.</figcaption>
 </figure>
@@ -1036,6 +1058,38 @@ connection and the network radio server are off.</p>
 </tr>
 </tbody>
 </table>
+<h2 id="network-cable-lan">Network cable (LAN)<a class="headerlink" href="#network-cable-lan" title="Permanent link">&para;</a></h2>
+<p>Only for the 7-inch Guition JC1060P470C_I_W_Y, from firmware 0.8.8. Its network
+socket works next to WiFi; both can be connected at the same time. Plug a cable
+from the socket to your router. The HUD gets an address from the router by itself.</p>
+<figure>
+<p><img alt="Settings LAN tab with the IPv4 address choice, IP address, subnet mask, gateway and DNS server fields and a Save button" loading="lazy" src="../assets/images/settings-lan.webp" />
+  </p>
+<figcaption>Settings → LAN, here without a cable.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IPv4 address</strong></td>
+<td><strong>Automatic (DHCP)</strong>: the router gives the address (normal). <strong>Manual</strong>: you type the address yourself.</td>
+</tr>
+<tr>
+<td><strong>IP address</strong>, <strong>Subnet mask</strong>, <strong>Gateway (router)</strong>, <strong>DNS server</strong></td>
+<td>Only for <strong>Manual</strong>. With <strong>Automatic</strong>, they show what the router gave.</td>
+</tr>
+</tbody>
+</table>
+<p>Tap <strong>Save</strong> to use the setting. The same settings are on the web
+<a href="../using/#settings_1">Settings</a> page.</p>
+<p>Over the cable, the HUD answers at <strong>http://helixrf-hudlan.local/</strong>, and over
+WiFi at <strong>http://helixrf-hud.local/</strong>. With both connected, use the cable name
+for wfview: a cable carries the radio's audio more evenly than WiFi.</p>
 <h2 id="network-radio-server-wfview">Network radio server (wfview)<a class="headerlink" href="#network-radio-server-wfview" title="Permanent link">&para;</a></h2>
 <p>The HUD can act as a network radio, so you can run wfview or similar LAN-radio
 software on a PC without a cable to the radio. It passes the radio's control,
