@@ -75,6 +75,7 @@ nav:
   - Getting started: getting-started.md
   - Setup: setup/index.md
   - Using the HUD: using/index.md
+  - WSJT-X (HelixRF Link): helixrf-link/index.md
   - Updates:
       - firmware/index.md
       - Release notes: release-notes/index.md

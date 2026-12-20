@@ -52,7 +52,7 @@ command line.
 | Settings, on the screen and in the web interface | Yes | Yes |
 | FT8 / FT4 / CW / RTTY decoding | 2-minute preview after each power-on | Yes |
 | Web live display | 2-minute preview after each power-on | Yes |
-| Network radio server (for wfview and similar software) | No | Yes |
+| Network radio server (for [WSJT-X with HelixRF Link](helixrf-link/index.md), wfview and similar software) | No | Yes |
 
 No radio at hand? The [demo radio](setup/index.md#demo-radio) shows every screen
 with simulated signals.
@@ -78,6 +78,9 @@ A 14-day trial with all features is built in. See
 
 - **[Using the HUD](using/index.md)**
   Screens, decoding, settings and the web interface.
+
+- **[WSJT-X with HelixRF Link](helixrf-link/index.md)**
+  Use WSJT-X on your Windows PC with the HUD, over the network.
 
 - **[Updates](firmware/index.md)**
   Install a new version and read what changed.

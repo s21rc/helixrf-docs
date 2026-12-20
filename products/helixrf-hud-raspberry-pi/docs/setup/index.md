@@ -164,8 +164,13 @@ When you switch it on:
     Only allow remote transmit when you, or another licensed operator, can watch
     the station. You are responsible for every transmission.
 
-For FT8 with WSJT-X on the PC, use wfview's virtual serial port or rigctld for
-CAT and PTT.
+### WSJT-X on the PC
+
+For FT8 and other digital modes with WSJT-X, use the free
+[HelixRF Link](../helixrf-link/index.md) program for Windows. It carries the audio,
+the frequency and PTT, and you do not need wfview.
+
+With wfview, use its virtual serial port or rigctld for CAT and PTT.
 
 ## Troubleshooting
 
