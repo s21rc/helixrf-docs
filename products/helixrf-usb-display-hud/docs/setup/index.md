@@ -92,7 +92,8 @@ On the IC-7300, open **MENU → SET → Connectors** and set:
 
 ## Network cable (LAN)
 
-Only for the 7-inch Guition JC1060P470C_I_W_Y, from firmware 0.8.8. Its network
+Only for the 7-inch Guition JC1060P470C_I_W_Y (from firmware 0.8.8) and
+JC1060F570C_I_W_Y (from 0.8.9). The network
 socket works next to WiFi; both can be connected at the same time. Plug a cable
 from the socket to your router. The HUD gets an address from the router by itself.
 

@@ -63,7 +63,7 @@ The buttons at the bottom left work like the radio's tuning knob (from 0.8.8).
 | Button | What it does |
 |---|---|
 | **‹** / **›** | Tap: one step down or up. Touch and hold: keeps tuning, and speeds up the longer you hold. |
-| Step (for example **10 Hz**) | Tap to change the step: 10 Hz → 100 Hz → 1 kHz → 5 kHz. The HUD remembers it. |
+| Step (for example **10 Hz**) | Tap to change the step: 10 Hz → 100 Hz → 1 kHz → 5 kHz → 1 Hz (1 Hz from 0.8.9). The HUD remembers it. |
 
 If the frequency is between two steps, the first tap goes to the next full step:
 with 1 kHz, 14.074.370 becomes 14.075.000. The buttons do nothing while the radio
@@ -211,13 +211,22 @@ speed (WPM) and tone (Hz).
 ### RTTY
 
 <figure markdown>
-  ![RTTY decode screen with baud rate, mark and space frequencies and status](../assets/images/decode-rtty.webp){ loading=lazy }
-  <figcaption>RTTY decoding (top of the screen).</figcaption>
+  ![RTTY decode screen with the tuning scope on the left, the status line, an audio waterfall around the mark and space tones and the empty text list](../assets/images/decode-rtty.webp){ loading=lazy }
+  <figcaption>RTTY screen (from 0.8.9), here without a signal.</figcaption>
 </figure>
 
-The status line shows the speed (45.45 Bd), the mark and space tones, the
-signal-to-noise ratio, **REVERSE** when the radio is in RTTY-R, and the audio
-level. Tune the signal onto the mark and space tones shown.
+RTTY at 45.45 Bd and 170 Hz shift, normal or reverse (from 0.8.9):
+
+- The decoder **finds the signal by itself** between 900 and 2700 Hz. Without a
+  signal it prints nothing.
+- The **waterfall** shows 500 Hz around the mark and space tones. **Tap a
+  signal** to lock the decoder to it; **AUTO** searches again.
+- The **tuning scope** on the left shows two crossed ellipses when a signal is
+  tuned in well.
+- The status line shows the mark and space tones, **LOCKED**, the
+  signal-to-noise ratio, **NORMAL** or **REVERSE**, and the audio level.
+- The text appears about one second late: the decoder waits until several
+  characters fit together.
 
 ## DX cluster
 
@@ -366,7 +375,7 @@ are saved in the HUD and kept after power-off.
 | Tab | Use it to |
 |---|---|
 | **WiFi** | Connect to your WiFi, by typing on the HUD or with **Setup with phone**, and **Forget network**. See [Getting started](../getting-started.md#3-connect-to-wifi). |
-| **LAN** | Network cable settings, on the Guition JC1060P470C_I_W_Y only (from 0.8.8). Grey on the other displays. See [Setup](../setup/index.md#network-cable-lan). |
+| **LAN** | Network cable settings, on the Guition JC1060P470C_I_W_Y (from 0.8.8) and JC1060F570C_I_W_Y (from 0.8.9) only. Grey on the other displays. See [Setup](../setup/index.md#network-cable-lan). |
 | **Station** | Set your own call sign, your grid square, the web interface PIN and install statistics. |
 | **Radio** | Choose the radio and set up the network radio server. See [Setup](../setup/index.md). |
 | **Display** | Backlight, scope colours, meter face, touch calibration. |

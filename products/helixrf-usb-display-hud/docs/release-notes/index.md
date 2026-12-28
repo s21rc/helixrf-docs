@@ -5,7 +5,21 @@ The latest firmware is always available from
 Install it from the web interface as described in
 [Update the firmware](../getting-started.md#5-update-the-firmware).
 
-## 0.8.8 (latest)
+## 0.8.9 (latest)
+
+- Support for one more 7-inch display (1024 × 600): Guition JC1060F570C_I_W_Y,
+  with an ESP32-S31 chip. Its file ends in `-s31.bin`:
+  [which file?](../getting-started.md#which-file) Its
+  [network socket](../setup/index.md#network-cable-lan) works too. Tried with an
+  IC-7300; not yet tried: the network socket with a cable, transmitting. Please
+  report problems.
+- [RTTY decoder](../using/index.md#rtty) rewritten and tested on recordings of real
+  contest signals: it finds the signal by itself, prints nothing without one,
+  copes with fading, and has a waterfall and a tuning scope. Tap a signal to lock
+  it.
+- [Tuning buttons](../using/index.md#tuning-buttons): 1 Hz step added.
+
+## 0.8.8
 
 - [Tuning buttons](../using/index.md#tuning-buttons) at the bottom left of the
   main screen: tap for one step, hold to tune faster. Step 10 Hz, 100 Hz, 1 kHz
