@@ -1019,7 +1019,7 @@ which is which:</p>
 </tr>
 <tr>
 <td><code>&lt;chip&gt;</code></td>
-<td><code>chipv1</code> for an ESP32-P4 chip of silicon revision v1.x, <code>chipv3</code> for revision v3.1 or later.</td>
+<td><code>chipv1</code> for an ESP32-P4 chip of silicon revision v1.x, <code>chipv3</code> for revision v3.1 or later. <code>s31</code> for the Guition JC1060F570C_I_W_Y, which has an ESP32-S31 chip: there is only this one file for it.</td>
 </tr>
 </tbody>
 </table>
@@ -1047,12 +1047,16 @@ which is which:</p>
 <td>Waveshare ESP32-P4-WIFI6-Touch-LCD-7B, 7-inch</td>
 <td><code>WS-LCD-7B</code> (from 0.8.7)</td>
 </tr>
+<tr>
+<td>Guition JC1060F570C_I_W_Y, 7-inch (ESP32-S31 chip)</td>
+<td><code>JC1060F570C_I_W_Y</code> (from 0.8.9)</td>
+</tr>
 </tbody>
 </table>
 <div class="admonition warning">
-<p class="admonition-title">Two Guition displays with almost the same name</p>
-<p>The JC1060P470C_I_W_Y and the JC1060P470C_I_W are different inside and need
-different files. Check the full model number before you download. With the
+<p class="admonition-title">Guition displays with almost the same name</p>
+<p>The JC1060P470C_I_W_Y, the JC1060P470C_I_W and the JC1060F570C_I_W_Y are
+different inside and need different files. Check the full model number before you download. With the
 wrong file the screen may stay dark; install the right file over USB to fix
 it.</p>
 </div>
@@ -1061,7 +1065,7 @@ it.</p>
 <p>The app is made for mounting this display upside down. There is no setting
 to turn the picture yet.</p>
 </div>
-<p>The same display model can be sold with either chip revision. To find yours,
+<p>An ESP32-P4 display can be sold with either chip revision. To find yours,
 connect the display to your PC with a USB cable, open the
 <a href="https://helixrf.com/tools/esp-flasher/">HelixRF web flasher</a> in Chrome or Edge
 and click <strong>Connect</strong>. The flasher shows the <strong>Silicon revision</strong>.</p>
@@ -1075,8 +1079,8 @@ install the right file over USB.</p>
 To check the download, see <a href="../firmware/#files">Firmware → Files</a>.</p>
 <h2 id="2-install">2. Install<a class="headerlink" href="#2-install" title="Permanent link">&para;</a></h2>
 <p>Use the <a href="https://helixrf.com/tools/esp-flasher/">HelixRF web flasher</a>. Espressif's
-own flashing tools work too, if they support the ESP32-P4 and its
-<a href="#which-file">chip revision</a>.</p>
+own flashing tools work too, if they support your display's chip (ESP32-P4 and its
+<a href="#which-file">chip revision</a>, or ESP32-S31).</p>
 <ol>
 <li>Connect the display to your PC with a USB cable. Any USB port on the display
    works for this first install.</li>
@@ -1085,7 +1089,8 @@ own flashing tools work too, if they support the ESP32-P4 and its
 <li>Click <strong>Connect</strong>. When the browser asks, pick the display's serial port and
    allow access.</li>
 <li>Check that <strong>Silicon revision</strong> matches your file: v1.x for <code>chipv1</code>, v3.1 or
-   later for <code>chipv3</code>.</li>
+   later for <code>chipv3</code>. The JC1060F570C_I_W_Y shows the chip <strong>ESP32-S31</strong> and
+   takes the <code>s31</code> file.</li>
 <li>Choose the <code>.bin</code> file you downloaded and set the flash address to <strong>0x0</strong>.</li>
 <li>Confirm that the file is for this display, click <strong>Flash firmware</strong> and wait
    until the flasher reports it is done.</li>
@@ -1102,6 +1107,9 @@ the screen to pause the tour while you set up the HUD.</p>
 </code></pre></div>
 <p><code>esptool.py chip_id</code> shows the chip revision, for example
 <code>ESP32-P4 (revision v1.3)</code>.</p>
+<p>The JC1060F570C_I_W_Y (ESP32-S31) needs esptool 5.7 or later:</p>
+<div class="highlight"><pre><span></span><code>esptool --chip esp32s31 write-flash 0x0 helixrf-hud-v&lt;version&gt;-JC1060F570C_I_W_Y-s31.bin
+</code></pre></div>
 <p>Add <code>-p COMx</code> (Windows) or <code>-p /dev/ttyUSBx</code> (Linux) if more than one serial
 port is connected.</p>
 </details>

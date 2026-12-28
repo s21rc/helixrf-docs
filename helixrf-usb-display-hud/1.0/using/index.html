@@ -1723,7 +1723,7 @@ left is the radio's scope mode. The white line marks the operating frequency.</p
 </tr>
 <tr>
 <td>Step (for example <strong>10 Hz</strong>)</td>
-<td>Tap to change the step: 10 Hz → 100 Hz → 1 kHz → 5 kHz. The HUD remembers it.</td>
+<td>Tap to change the step: 10 Hz → 100 Hz → 1 kHz → 5 kHz → 1 Hz (1 Hz from 0.8.9). The HUD remembers it.</td>
 </tr>
 </tbody>
 </table>
@@ -1905,13 +1905,23 @@ speed (WPM) and tone (Hz).</p>
 </ul>
 <h3 id="rtty">RTTY<a class="headerlink" href="#rtty" title="Permanent link">&para;</a></h3>
 <figure>
-<p><img alt="RTTY decode screen with baud rate, mark and space frequencies and status" loading="lazy" src="../assets/images/decode-rtty.webp" />
+<p><img alt="RTTY decode screen with the tuning scope on the left, the status line, an audio waterfall around the mark and space tones and the empty text list" loading="lazy" src="../assets/images/decode-rtty.webp" />
   </p>
-<figcaption>RTTY decoding (top of the screen).</figcaption>
+<figcaption>RTTY screen (from 0.8.9), here without a signal.</figcaption>
 </figure>
-<p>The status line shows the speed (45.45 Bd), the mark and space tones, the
-signal-to-noise ratio, <strong>REVERSE</strong> when the radio is in RTTY-R, and the audio
-level. Tune the signal onto the mark and space tones shown.</p>
+<p>RTTY at 45.45 Bd and 170 Hz shift, normal or reverse (from 0.8.9):</p>
+<ul>
+<li>The decoder <strong>finds the signal by itself</strong> between 900 and 2700 Hz. Without a
+  signal it prints nothing.</li>
+<li>The <strong>waterfall</strong> shows 500 Hz around the mark and space tones. <strong>Tap a
+  signal</strong> to lock the decoder to it; <strong>AUTO</strong> searches again.</li>
+<li>The <strong>tuning scope</strong> on the left shows two crossed ellipses when a signal is
+  tuned in well.</li>
+<li>The status line shows the mark and space tones, <strong>LOCKED</strong>, the
+  signal-to-noise ratio, <strong>NORMAL</strong> or <strong>REVERSE</strong>, and the audio level.</li>
+<li>The text appears about one second late: the decoder waits until several
+  characters fit together.</li>
+</ul>
 <h2 id="dx-cluster">DX cluster<a class="headerlink" href="#dx-cluster" title="Permanent link">&para;</a></h2>
 <p>Tap <strong>CLUSTER</strong> on the main screen. The HUD connects to a DX cluster over the
 internet and lists the spots, newest on top. <strong>Tap a spot to tune the radio to
@@ -2136,7 +2146,7 @@ are saved in the HUD and kept after power-off.</p>
 </tr>
 <tr>
 <td><strong>LAN</strong></td>
-<td>Network cable settings, on the Guition JC1060P470C_I_W_Y only (from 0.8.8). Grey on the other displays. See <a href="../setup/#network-cable-lan">Setup</a>.</td>
+<td>Network cable settings, on the Guition JC1060P470C_I_W_Y (from 0.8.8) and JC1060F570C_I_W_Y (from 0.8.9) only. Grey on the other displays. See <a href="../setup/#network-cable-lan">Setup</a>.</td>
 </tr>
 <tr>
 <td><strong>Station</strong></td>
