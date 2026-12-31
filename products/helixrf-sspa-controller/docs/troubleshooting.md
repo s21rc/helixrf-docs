@@ -162,4 +162,5 @@ The fan never stops completely: 10 % is the minimum.
 Note what you see (the indicators, the Info page versions and a photo of the
 Diagnose page help a lot) and
 [request free remote support](https://helixrf.com/remote-support/). We
-connect to your station PC and help you get on the air.
+connect to your station PC and help you get on the air. You can also message us on
+:fontawesome-brands-whatsapp: [WhatsApp +880 1794-084029](https://wa.me/8801794084029).

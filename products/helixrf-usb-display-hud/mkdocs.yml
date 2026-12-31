@@ -52,6 +52,9 @@ extra:
     - icon: material/headset
       link: https://helixrf.com/remote-support/
       name: Free remote support
+    - icon: fontawesome/brands/whatsapp
+      link: https://wa.me/8801794084029
+      name: HelixRF on WhatsApp
 
 extra_css:
   - assets/stylesheets/helixrf.css

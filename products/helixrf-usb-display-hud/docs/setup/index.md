@@ -186,6 +186,7 @@ found, the CI-V link and the firmware.
 
 Still stuck? Every HelixRF product includes
 [free remote support](https://helixrf.com/remote-support/). You can also use the
-[contact page](https://helixrf.com/contact/) or email
-[s21rc@helixrf.com](mailto:s21rc@helixrf.com). Tell us your Device ID, the
+[contact page](https://helixrf.com/contact/), email
+[s21rc@helixrf.com](mailto:s21rc@helixrf.com) or message us on
+:fontawesome-brands-whatsapp: [WhatsApp +880 1794-084029](https://wa.me/8801794084029). Tell us your Device ID, the
 display model and firmware version (**Settings → Info**) and your radio model.
